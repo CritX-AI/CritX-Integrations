@@ -313,7 +313,7 @@
         },
         {
           "path": ".github/workflows/ci.yml",
-          "sha256": "sha256:f3a06a7280e9a23d12e002a667b78e2cda45edaf64344b1584282a642cb6b056"
+          "sha256": "sha256:7e6b593d32801eac21b9506779b0148b7b9719ba91bc90ff2694d518de375091"
         },
         {
           "path": "MAINTAINERS.md",
