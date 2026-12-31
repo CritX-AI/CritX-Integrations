@@ -1,0 +1,42 @@
+{
+  "unit": "plugins/omp",
+  "version": "0.2.0",
+  "declaration_sha256": "d2fce2d33787e5aade638be49d88b68978157fc45e3af55e9856a8c9c7b1b4ec",
+  "host": "omp",
+  "host_version": "19.8.15",
+  "needed": {
+    "lower": "18.12.2",
+    "lower_inclusive": true,
+    "upper": "20.0.0",
+    "upper_inclusive": false
+  },
+  "platform": "linux-x86_64-native",
+  "products": {
+    "critx-workflow": {
+      "version": "0.2.0",
+      "sha256": "dde71039b9b2f1e421d9354ddf5c8c3d6fe7a8055b50d344c2b169cc95d4609a"
+    }
+  },
+  "disabled": [],
+  "performed_by": {
+    "version probe": "host",
+    "stage extension and model fixture": "harness",
+    "list-commands": "host",
+    "preserve clean project root": "host",
+    "affected_checks": "host"
+  },
+  "os_release": "7.4.0-6-cachyos",
+  "unit_sha256": "239f11dd5063f61e5c408804be30a31014f6ce1778fbc4d6277cdf64a2d2ddfd",
+  "harness_sha256": "62ec8eb5711a5bcd3ee740e54ce023077237a3141e8ddf334bd66fe0b8240e4e",
+  "catalog_sha256": "acb7bc1700b0a332234b8e048d136fd125f254014a46b298805a1cd62ea08c6a",
+  "result": "passed",
+  "operation": "affected_checks",
+  "target": "linux-x86_64-native",
+  "actor": "host",
+  "detail": "/critx-check affected previewed the fixture without dispatch",
+  "cases": [
+    "omp-command"
+  ],
+  "observed_at": "2026-12-31T19:59:28.541319+00:00",
+  "catalog_checked": true
+}

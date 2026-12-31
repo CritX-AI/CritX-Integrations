@@ -1,0 +1,41 @@
+{
+  "unit": "plugins/pi",
+  "version": "0.2.0",
+  "declaration_sha256": "4de892e4369c8542c6e1e7da6a7de580039e60f00a3a5be619915d3065c8d1a0",
+  "host": "pi",
+  "host_version": "1.12.0",
+  "needed": {
+    "lower": "1.12.0",
+    "lower_inclusive": true,
+    "upper": "2.0.0",
+    "upper_inclusive": false
+  },
+  "platform": "linux-x86_64-native",
+  "products": {
+    "critx-workflow": {
+      "version": "0.2.0",
+      "sha256": "dde71039b9b2f1e421d9354ddf5c8c3d6fe7a8055b50d344c2b169cc95d4609a"
+    }
+  },
+  "disabled": [],
+  "performed_by": {
+    "version probe": "host",
+    "stage extension and model fixture": "harness",
+    "list-commands": "host",
+    "affected_checks": "harness"
+  },
+  "os_release": "7.4.0-6-cachyos",
+  "unit_sha256": "33415bcb70772625879806f98d5d3a834caf7d39528f3ab25d7544cae8552d72",
+  "harness_sha256": "62ec8eb5711a5bcd3ee740e54ce023077237a3141e8ddf334bd66fe0b8240e4e",
+  "catalog_sha256": "acb7bc1700b0a332234b8e048d136fd125f254014a46b298805a1cd62ea08c6a",
+  "result": "observed_with_harness",
+  "operation": "affected_checks",
+  "target": "linux-x86_64-native",
+  "actor": "harness",
+  "detail": "one changed key and one pending incremental request after duplicate editor notifications",
+  "cases": [
+    "pi-command"
+  ],
+  "observed_at": "2026-12-31T19:59:31.232618+00:00",
+  "catalog_checked": true
+}

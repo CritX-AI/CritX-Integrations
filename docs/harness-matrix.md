@@ -30,7 +30,7 @@ Each guide covers installation and verification for plugin version 0.2.0. The pa
 
 ## Platform verification by operation
 
-The [Linux x86_64 receipts](../COMPATIBILITY.md#receipts-by-operation) from December 30, 2026, record seven host operations and 19 direct harness calls. This matrix summarizes current **host** observations.
+The [Linux x86_64 receipts](../COMPATIBILITY.md#receipts-by-operation) from December 31, 2026, record seven host operations and 19 direct harness calls. This matrix summarizes current **host** observations.
 
 The Herdr affected check reads unknown status. OMP previews an incremental selection. Neither executes a check.
 
