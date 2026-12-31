@@ -33,8 +33,13 @@ test("Pi checks only saved plans, strips runner prose and preserves the edit", a
   const plan = JSON.stringify({ format: "critx.plan/1" });
   const path = "saved plan.json";
   writeFileSync(path, plan);
-  copyFileSync(process.execPath, process.platform === "win32" ? "critx-runners.exe" : "critx-runners");
-  process.env = { ...old, CRITX_HOOKS: "", PATH: ["", ".", "bin"].join(delimiter) };
+  if (process.platform === "win32") {
+    copyFileSync(process.execPath, "critx-runners.exe");
+  } else {
+    // Run `node check RECORD` in the fixture directory without relocating Node on macOS.
+    writeFileSync("critx-runners", '#!/bin/sh\nexec "$TEST_NODE" "$@"\n', { mode: 0o755 });
+  }
+  process.env = { ...old, CRITX_HOOKS: "", TEST_NODE: process.execPath, PATH: ["", ".", "bin"].join(delimiter) };
   assert.match((await planNotice(path, dir, true)).text, /absolute PATH/);
   process.env.PATH += delimiter + dir;
   writeFileSync("check", `require("node:assert/strict").deepEqual(process.argv.slice(2), [${JSON.stringify(join(dir, path))}]);

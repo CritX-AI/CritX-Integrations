@@ -14,8 +14,10 @@ test('registered PostToolUse plan check', async t => {
     return JSON.stringify({hook_event_name:'PostToolUse',tool_name:'Edit',cwd:bin,tool_input:{file_path:file, new_string:"notes.json"}});
   }
   function run(file, input = event(file), extraEnv = {}) {
-    return spawnSync(process.execPath,[path.join(plugin,match[1])],{cwd:bin,env:{SystemRoot:process.env.SystemRoot,PATH:bin,...extraEnv},encoding:'utf8',
-      input});
+    return spawnSync(process.execPath, [path.join(plugin, match[1])], {
+      cwd: bin, encoding: 'utf8', input,
+      env: {SystemRoot: process.env.SystemRoot, PATH: bin, TEST_NODE: process.execPath, ...extraEnv},
+    });
   }
   // Node stands in for the native executable: `check RECORD` runs this fixture script.
   function stub(body) {fs.writeFileSync(path.join(bin,'check'),body);}
@@ -58,7 +60,12 @@ test('registered PostToolUse plan check', async t => {
     const r=run(plan); assert.equal(r.status,2); assert.match(r.stderr,/install critx-runners/);
   });
   await t.test('runner decides root and returns the offending key and pointer', () => {
-    fs.copyFileSync(process.execPath,path.join(bin,process.platform==='win32'?'critx-runners.exe':'critx-runners'));
+    if (process.platform === 'win32') {
+      fs.copyFileSync(process.execPath, path.join(bin, 'critx-runners.exe'));
+    } else {
+      // Run `node check RECORD` in the fixture directory without relocating Node on macOS.
+      fs.writeFileSync(path.join(bin, 'critx-runners'), '#!/bin/sh\nexec "$TEST_NODE" "$@"\n', {mode: 0o755});
+    }
     stub(`require('node:assert/strict').deepEqual(process.argv.slice(2),[${JSON.stringify(plan)}]);
 console.log('{"violations":[{"key":"repo/src/lib.rs","pointer":"/scope/subjects/0"}]}');
 process.exitCode=1;`);
