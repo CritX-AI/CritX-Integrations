@@ -1,0 +1,10 @@
+{
+  "format": "regen.project/2",
+  "kind": "site",
+  "config": "site.json",
+  "input": null,
+  "template": null,
+  "resources": {},
+  "output": "generated",
+  "evidence": "none"
+}

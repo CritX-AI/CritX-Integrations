@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "regen": {
+      "type": "stdio",
+      "command": "/absolute/bin/regen",
+      "args": ["mcp"]
+    },
+    "critx-workflow": {
+      "type": "stdio",
+      "command": "/absolute/foundation-0.4.0/bin/critx-workflow-mcp",
+      "args": ["--root", "/absolute/workspace"]
+    },
+    "critx-cert": {
+      "type": "stdio",
+      "command": "/absolute/foundation-0.4.0/bin/critx-cert-mcp",
+      "args": ["--root", "/absolute/examination"]
+    }
+  }
+}

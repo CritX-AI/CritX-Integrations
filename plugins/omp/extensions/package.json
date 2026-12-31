@@ -1,0 +1,12 @@
+{
+  "name": "critx-omp-extensions",
+  "description": "Check CritX records and inspect opt-in Workflow context during assurance-driven design in OMP.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@oh-my-pi/pi-catalog": "18.12.2",
+    "@oh-my-pi/pi-utils": "18.12.2"
+  },
+  "version": "0.2.0"
+}

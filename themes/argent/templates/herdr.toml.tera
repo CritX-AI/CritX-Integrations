@@ -1,0 +1,22 @@
+{% set mode = translation_id | split(pat="-") | last -%}
+{% set c = page[mode] -%}
+[theme.custom]
+panel_bg = "{{ c.surface }}"
+sidebar_bg = "{{ c.void }}"
+active_row_bg = "{{ c.raised }}"
+selection_bg = "{{ c.raised }}"
+accent = "{{ c.focus }}"
+text = "{{ c.ink }}"
+subtext0 = "{{ c.muted }}"
+surface0 = "{{ c.line }}"
+surface1 = "{{ c.line_strong }}"
+surface_dim = "{{ c.raised }}"
+overlay0 = "{{ c.muted }}"
+overlay1 = "{{ c.silver }}"
+mauve = "{{ c.iris }}"
+green = "{{ c.pass }}"
+yellow = "{{ c.warn }}"
+red = "{{ c.fail }}"
+blue = "{{ c.info }}"
+teal = "{{ c.jade }}"
+peach = "{{ c.amber }}"

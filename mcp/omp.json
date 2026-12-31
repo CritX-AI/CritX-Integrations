@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "critx-lcm": {
+      "type": "stdio",
+      "platforms": ["linux", "darwin"],
+      "command": "/absolute/bin/critx-workflow-mcp",
+      "args": [
+        "--root", "/absolute/workspace",
+        "--memory", "--native", "--root", "/absolute/private/atlas/sprint1",
+        "--mission", "atlas", "--session", "sprint1", "--backend", "file", "--store", "notes"
+      ]
+    }
+  }
+}

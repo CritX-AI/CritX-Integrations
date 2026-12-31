@@ -1,0 +1,42 @@
+{
+  "unit": "plugins/herdr",
+  "version": "0.2.0",
+  "declaration_sha256": "fae2079e7b8daaeb80af7c5658be1f54c78611d1cb5aae541c90a13f7afe7634",
+  "host": "herdr",
+  "host_version": "0.9.5",
+  "needed": {
+    "lower": "0.9.0",
+    "lower_inclusive": true,
+    "upper": "0.10.0",
+    "upper_inclusive": false
+  },
+  "platform": "linux-x86_64-native",
+  "products": {
+    "critx-workflow": {
+      "version": "0.2.0",
+      "sha256": "dd8ed359be1a242967c34738f0191b02fdf560f6ccaa5bfa6b13326a91adabbd"
+    }
+  },
+  "disabled": [],
+  "performed_by": {
+    "version probe": "host",
+    "run installer": "harness",
+    "status-pane": "host",
+    "refuse unavailable docs pane": "host",
+    "startup": "harness"
+  },
+  "os_release": "7.4.0-6-cachyos",
+  "unit_sha256": "b90af1a41660b8ed691bec740f73345f02e0a2aa4e0dd8cfba7ab67753b6ce5e",
+  "harness_sha256": "9f17fe36b2a11614bc417ecf719e82bc807a832d34c36e2554ac942c06d5bea0",
+  "catalog_sha256": "acb7bc1700b0a332234b8e048d136fd125f254014a46b298805a1cd62ea08c6a",
+  "result": "observed_with_harness",
+  "operation": "startup",
+  "target": "linux-x86_64-native",
+  "actor": "harness",
+  "detail": "invoked the installed worktree.created command for the bound workspace",
+  "cases": [
+    "herdr-status"
+  ],
+  "observed_at": "2026-12-30T11:36:49.839204+00:00",
+  "catalog_checked": true
+}

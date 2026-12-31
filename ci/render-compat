@@ -1,0 +1,195 @@
+#!/usr/bin/env python3
+"""Render the compatibility and maintainer tables from unit declarations with ReGen."""
+
+from html.parser import HTMLParser
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "qualification"))
+from contracts import ROOT, OPERATIONS, catalog_digest, harness_digest, in_range, read, receipt_matches, unit_digest
+from cli import Diagnostic, Parser, run
+
+
+# Desktop test environments, not an allowlist for any unit.
+PLATFORM_NAMES = {
+    "linux-x86_64-native": "Linux x86_64",
+    "macos-arm64-native": "macOS arm64",
+    "windows-x86_64-native": "Windows x86_64",
+    "windows-arm64-native": "Windows arm64",
+    "linux-x86_64-wsl2": "Linux x86_64 (WSL2)",
+}
+
+
+class Markdown(HTMLParser):
+    # ReGen validates HTML outputs. Extract the single rendered text block,
+    # decoding HTML character references without interpreting Markdown.
+    def __init__(self):
+        super().__init__()
+        self.inside = False
+        self.text = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "pre":
+            self.inside = True
+
+    def handle_endtag(self, tag):
+        if tag == "pre":
+            self.inside = False
+
+    def handle_data(self, data):
+        if self.inside:
+            self.text.append(data)
+
+
+def label(r):
+    if "exact" in r:
+        return r["exact"]
+    return (
+        ("[" if r["lower_inclusive"] else "(")
+        + r["lower"]
+        + ", "
+        + r["upper"]
+        + ("]" if r["upper_inclusive"] else ")")
+    )
+
+
+def cell(text):
+    # Keep contributor-supplied names, contacts and paths literal in Markdown cells.
+    return re.sub(r"([\\|`*_\[\]<>~&])", r"\\\1", text)
+
+
+def result_label(receipt, current):
+    status = receipt["result"]
+    actors = receipt.get("performed_by")
+    if status in ("failed", "not_run"):
+        label = status
+    elif actors is None:
+        label = "Historical observation (step actors not recorded)" if current else "Step actors not recorded"
+    elif actors.get(receipt["operation"]) == "harness":
+        label = "Harness-invoked"
+    elif status != "passed" or actors.get(receipt["operation"]) != "host":
+        label = "Host operation unobserved"
+    elif not current:
+        label = "Host operation recorded"
+    else:
+        label = "Host-verified (current unit)"
+    return label if current else "Historical / earlier unit bytes or unmatched evidence — " + label
+
+
+def session_coverage(observations):
+    seen = {r["platform"] for r in observations if r.get("performed_by", {}).get("session") == "host"}
+    missing = [label for key, label in PLATFORM_NAMES.items() if key not in seen]
+    return "Current committed receipts show no Claude Code session on " + ", ".join(missing) + "." if missing else ""
+
+
+def current_cell(receipt, unit, declaration, host, digests):
+    platform = receipt["platform"]
+    if platform in PLATFORM_NAMES:
+        for operation in host["operations"]:
+            if receipt_matches(receipt, unit, declaration, host, operation, platform, *digests):
+                return operation, platform
+    return None
+
+
+def main():
+    parser = Parser(description=__doc__)
+    parser.add_argument("--regen", default="regen")
+    parser.add_argument("--output", type=Path, help="write only the compatibility table to this path")
+    a = parser.parse_args()
+    observations = [
+        dict(read(f), receipt=f.relative_to(ROOT).as_posix())
+        for f in sorted((ROOT / "qualification/receipts").glob("*.json"))
+    ]
+    harness_sha = harness_digest()
+    catalog_sha = catalog_digest(os.environ.get("CRITX_CASE_CATALOG"))
+    rows = []
+    maintainers = []
+    claude_observations = []
+    for unit in sorted(OPERATIONS):
+        d = read(ROOT / unit / "compat.json")
+        for m in d["maintainers"]:
+            scope = "Whole unit" if m["scope"] == "whole" else "; ".join(m["scope"])
+            maintainers.append(dict(unit=unit, name=cell(m["name"]), contact=cell(m["contact"]),
+                                    scope=cell(scope), github=cell("@" + m["github"]) if "github" in m else "Not listed"))
+        current_digest = unit_digest(unit)
+        for h in d["hosts"]:
+            observed = [
+                r for r in observations if (r["unit"], r["host"]) == (unit, h["id"])
+            ]
+            bounds = h["range"]
+            target = dict(unit=unit + " " + d["version"], range=h["id"] + " " + label(bounds))
+            seen = set()
+            for r in observed:
+                host = r["host_version"]
+                actors = r.get("performed_by")
+                matched = current_cell(r, unit, d, h, (current_digest, harness_sha, catalog_sha))
+                current = matched is not None
+                if current and r["actor"] == "host":
+                    seen.add(matched)
+                    if h["id"] == "claude-code":
+                        claude_observations.append(r)
+                result = result_label(r, current) + " — " + cell(r["detail"])
+                result += " (" + (cell(", ".join(r["cases"])) if r["catalog_checked"] else "local observation only") + ")"
+                if host and not in_range(bounds, host):
+                    result += "; outside host version range"
+                rows.append(dict(target, operation=cell(r["operation"]),
+                    platform=PLATFORM_NAMES.get(r["platform"], r["platform"]) + " " + r["os_release"],
+                    version=f"[{r['version']} (`{r['unit_sha256']}`)]({r['receipt']})",
+                    host=host or "not observed",
+                    products="; ".join(f"{n} {p['version']} (`{p['sha256']}`)" for n, p in sorted(r["products"].items())) or "None",
+                    result=result,
+                    actors=("; ".join(cell(f"{step}: {actor.replace('_', ' ')}")
+                                      for step, actor in actors.items()) or "None") if actors is not None else "Not recorded",
+                ))
+            for op in h["operations"]:
+                missing = [name for key, name in PLATFORM_NAMES.items() if (op, key) not in seen]
+                if missing:
+                    rows.append(dict(target, operation=cell(op), platform=", ".join(missing),
+                                     version="Not observed", host="Not observed", products="Not observed",
+                                     result="Unobserved / not_run", actors="None"))
+    render(a.regen, "table.md.tmpl", {
+        "rows": rows, "claude_session_coverage": session_coverage(claude_observations),
+    }, a.output or ROOT / "COMPATIBILITY.md")
+    if not a.output:
+        render(a.regen, "maintainers.md.tmpl", {"rows": maintainers}, ROOT / "MAINTAINERS.md")
+
+
+def render(regen, template, data, output):
+    base = Path(os.environ.get("COMPAT_WORK", ROOT / ".scratch"))
+    base.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=base) as tmp:
+        work = Path(tmp)
+        (work / "rows.json").write_text(json.dumps(data), encoding="utf-8")
+        shutil.copyfile(ROOT / "qualification" / template, work / "table.html")
+        subprocess.run(
+            [
+                regen,
+                "render",
+                "--input",
+                "rows.json",
+                "--template",
+                "table.html",
+                "--output",
+                "out",
+            ],
+            cwd=work,
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        md = Markdown()
+        md.feed((work / "out/index.html").read_text(encoding="utf-8"))
+        md.close()
+        if not md.text:
+            raise Diagnostic(f"ReGen produced no table for {template}. Check the template and renderer version.")
+        output.write_bytes("".join(md.text).encode("utf-8"))
+
+
+if __name__ == "__main__":
+    sys.exit(run("Compatibility table", main))

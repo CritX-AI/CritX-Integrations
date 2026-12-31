@@ -1,0 +1,16 @@
+{
+  "name": "critx-hephaestus",
+  "version": "0.2.0",
+  "description": "Check CritX lifecycle plans after edits or on demand during assurance-driven design. The hook never dispatches a plan.",
+  "author": {
+    "name": "Jan Toennemann",
+    "email": "jt@critx.ai"
+  },
+  "homepage": "https://github.com/CritX-AI/CritX-Workflow",
+  "repository": "https://github.com/CritX-AI/CritX-Integrations",
+  "license": "MIT",
+  "keywords": [
+    "critx",
+    "plan"
+  ]
+}

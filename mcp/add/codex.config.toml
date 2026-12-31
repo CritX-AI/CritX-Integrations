@@ -1,0 +1,12 @@
+[mcp_servers.regen]
+command = "/absolute/bin/regen"
+args = ["mcp"]
+
+[mcp_servers.critx-workflow]
+command = "/absolute/foundation-0.4.0/bin/critx-workflow-mcp"
+args = ["--root", "/absolute/workspace"]
+env_vars = ["CRITX_MEMORY_MODE", "OMP_PROFILE", "PI_PROFILE"]
+
+[mcp_servers.critx-cert]
+command = "/absolute/foundation-0.4.0/bin/critx-cert-mcp"
+args = ["--root", "/absolute/examination"]

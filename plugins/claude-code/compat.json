@@ -1,0 +1,271 @@
+{
+  "format": "critx.integration-compat/1",
+  "id": "critx-hephaestus",
+  "kind": "plugin",
+  "version": "0.2.0",
+  "maintainers": [
+    {
+      "name": "Jan Toennemann",
+      "contact": "jt@critx.ai",
+      "github": "critx-jeti",
+      "scope": "whole"
+    }
+  ],
+  "hosts": [
+    {
+      "id": "claude-code",
+      "range": {
+        "lower": "2.1.304",
+        "lower_inclusive": true,
+        "upper": "2.2.0",
+        "upper_inclusive": false
+      },
+      "api": "PostToolUse",
+      "runtime": "Node.js >=22 on PATH",
+      "operations": [
+        "startup",
+        "affected_checks",
+        "inspection",
+        "write_prevention"
+      ]
+    }
+  ],
+  "required": [
+    {
+      "product": "critx-runners",
+      "range": {
+        "exact": "0.2.0"
+      },
+      "kind": "cli",
+      "surface": {
+        "argv": [
+          "check",
+          "RECORD"
+        ],
+        "exit_codes": [
+          0,
+          1,
+          2
+        ],
+        "output": {
+          "$": "object"
+        }
+      }
+    }
+  ],
+  "optional": [
+    {
+      "product": "critx-workflow",
+      "range": {
+        "exact": "0.2.0"
+      },
+      "kind": "cli",
+      "surface": {
+        "argv": [
+          "memory",
+          "init",
+          "--native",
+          "--root",
+          "DIR",
+          "--mission",
+          "claude",
+          "--session",
+          "ID",
+          "--backend",
+          "file",
+          "--store",
+          "host-session"
+        ],
+        "exit_codes": [
+          0
+        ],
+        "output": {
+          "ok": "boolean",
+          "value.archive.nonce": "string"
+        }
+      },
+      "feature": "PreCompact archive preservation"
+    },
+    {
+      "product": "critx-workflow",
+      "range": {
+        "exact": "0.2.0"
+      },
+      "kind": "cli",
+      "surface": {
+        "argv": [
+          "memory",
+          "open",
+          "--native",
+          "--root",
+          "DIR",
+          "--mission",
+          "claude",
+          "--session",
+          "ID",
+          "--backend",
+          "file",
+          "--store",
+          "host-session"
+        ],
+        "exit_codes": [
+          0
+        ],
+        "output": {
+          "ok": "boolean",
+          "value.archive.nonce": "string"
+        }
+      },
+      "feature": "PreCompact archive preservation"
+    },
+    {
+      "product": "critx-workflow",
+      "range": {
+        "exact": "0.2.0"
+      },
+      "kind": "cli",
+      "surface": {
+        "argv": [
+          "context",
+          "capture",
+          "--native",
+          "--root",
+          "DIR",
+          "--mission",
+          "claude",
+          "--session",
+          "ID",
+          "--backend",
+          "file",
+          "--store",
+          "host-session"
+        ],
+        "exit_codes": [
+          0
+        ],
+        "output": {
+          "ok": "boolean",
+          "value.capture": "object"
+        }
+      },
+      "feature": "PreCompact archive preservation"
+    },
+    {
+      "product": "critx-workflow",
+      "range": {
+        "exact": "0.2.0"
+      },
+      "kind": "cli",
+      "surface": {
+        "argv": [
+          "context",
+          "verify",
+          "MANIFEST",
+          "--native",
+          "--root",
+          "DIR",
+          "--mission",
+          "claude",
+          "--session",
+          "ID",
+          "--backend",
+          "file",
+          "--store",
+          "host-session"
+        ],
+        "exit_codes": [
+          0
+        ],
+        "output": {
+          "ok": "boolean",
+          "value.evidence": "object"
+        }
+      },
+      "feature": "PreCompact archive preservation"
+    },
+    {
+      "product": "critx-workflow",
+      "range": {
+        "exact": "0.2.0"
+      },
+      "kind": "cli",
+      "surface": {
+        "argv": [
+          "host",
+          "hook",
+          "session-start",
+          "--host",
+          "claude-code",
+          "--root",
+          "DIR"
+        ],
+        "exit_codes": [
+          0,
+          1,
+          2
+        ],
+        "output": {
+          "$": "object"
+        }
+      },
+      "feature": "startup orientation"
+    },
+    {
+      "product": "critx-workflow",
+      "range": {
+        "exact": "0.2.0"
+      },
+      "kind": "cli",
+      "surface": {
+        "argv": [
+          "host",
+          "hook",
+          "pre-tool",
+          "--host",
+          "agy",
+          "--root",
+          "DIR"
+        ],
+        "exit_codes": [
+          0,
+          1,
+          2
+        ],
+        "output": {
+          "stdout": "text"
+        }
+      },
+      "feature": "assignment enforcement"
+    },
+    {
+      "product": "critx-workflow",
+      "range": {
+        "exact": "0.2.0"
+      },
+      "kind": "cli",
+      "surface": {
+        "argv": [
+          "host",
+          "hook",
+          "post-tool",
+          "--host",
+          "claude-code",
+          "--root",
+          "DIR"
+        ],
+        "exit_codes": [
+          0,
+          1,
+          2
+        ],
+        "output": {
+          "stdout": "text"
+        }
+      },
+      "feature": "affected notification"
+    }
+  ],
+  "cases": [
+    "claude-plan-binding"
+  ]
+}

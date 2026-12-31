@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><title>Compatibility</title></head><body><pre># Maintained compatibility
+
+## Feature support and platform verification
+
+Use the [harness matrix](docs/harness-matrix.md) to compare plugins, MCP templates and delegation on Linux, macOS, Windows and WSL2. Maintained ranges describe version commitments.
+
+**Host-verified (current unit)** means the host performed the named operation on the stated platform with matching unit, harness and catalog digests. **Harness-invoked** means the checker exercised the operation after installation or resolution. A direct hook call leaves live edit delivery and refusal display unobserved. {{ claude_session_coverage }}
+
+**Historical** marks earlier bytes, missing actors or other unmatched evidence. The unit digest covers all unit files, including guides, and the declaration without `maintainers`. **Unobserved / not_run** marks a missing current observation or an unavailable host check. Windows checks use a disposable profile and a Job Object for each host process tree.
+
+Set `CRITX_CASE_CATALOG` to the selected runner cases when rendering this table. Without a catalog, observations remain historical. Each receipt links the named operation to its actor and target. A command list alone cannot establish startup, edit delivery or write prevention.
+
+## Receipts by operation
+
+| Unit | Maintained host | Operation | Platform | Observed unit (version, SHA-256 and receipt) | Observed host | Products (version and SHA-256) | Result | Step actors |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+{% for row in rows %}| {{ row.unit }} | {{ row.range }} | {{ row.operation }} | {{ row.platform }} | {{ row.version }} | {{ row.host }} | {{ row.products }} | {{ row.result }} | {{ row.actors }} |
+{% endfor %}</pre></body></html>

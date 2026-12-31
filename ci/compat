@@ -1,0 +1,237 @@
+#!/usr/bin/env python3
+"""Run catalog-selected compatibility cases, or observe one host pending its catalog mapping."""
+
+import hashlib
+import json
+import os
+import platform
+from pathlib import Path
+import sys
+import tempfile
+from contextlib import ExitStack
+from datetime import datetime, timezone
+import subprocess as sp
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "qualification"))
+from contracts import (
+    MCP_OPERATIONS,
+    OPERATIONS,
+    ENTRY_POINTS,
+    ROOT,
+    in_range,
+    cases,
+    catalog_digest,
+    catalog_rows,
+    declaration,
+    harness_digest,
+    require,
+    unit_digest,
+    semver,
+)
+from hosts import exercise_lifecycle, Profile, Unavailable, claude, herdr, installed, platform_id
+from cli import Diagnostic, Parser, emit, failure, location, run
+
+
+def run_unit(unit, d, h, work):
+    host = h["id"]
+    plat = platform_id()
+    r = {
+        "unit": unit,
+        "version": d["version"],
+        "declaration_sha256": hashlib.sha256(
+            (ROOT / unit / "compat.json").read_bytes()
+        ).hexdigest(),
+        "host": host,
+        "host_version": None,
+        "needed": h["range"],
+        "platform": plat,
+        "products": {},
+        "disabled": [],
+        "performed_by": {},
+    }
+    r["os_release"] = platform.release()
+    r["unit_sha256"] = unit_digest(unit)
+    r["harness_sha256"] = harness_digest()
+    r["catalog_sha256"] = None
+    operations = OPERATIONS[unit][1][host]
+    observed = {}
+    outcome = "failed"
+    reason = "Required lifecycle operation was not exercised."
+    try:
+        with (
+            tempfile.TemporaryDirectory(prefix="host-", dir=work) as tmp,
+            ExitStack() as stack,
+        ):
+            p = Profile(Path(tmp))
+            r["performed_by"] = p.performed_by
+            observed = p.observed
+            if sys.platform == "linux":
+                fd = os.open(tmp, os.O_RDONLY | os.O_DIRECTORY)
+                stack.callback(os.close, fd)
+                for key in ("TMPDIR", "XDG_CONFIG_HOME", "XDG_RUNTIME_DIR"):
+                    p.env[key] = f"/proc/{os.getpid()}/fd/{fd}/" + Path(p.env[key]).name
+            p.verify()
+            exe, v = installed(host, p, r, True)
+            if not in_range(h["range"], v):
+                raise Unavailable(f"{host} {v} outside the declared host version range")
+            if "platforms" in h and plat not in h["platforms"]:
+                raise Unavailable(f"case not run on {plat}; see platforms and platform_reason in compat.json")
+            needed = {
+                "plugins/agy": "critx-runners",
+                "plugins/codex": "critx-runners",
+                "plugins/claude-code": "critx-runners",
+            }.get(unit)
+            if needed:
+                rows = [row for row in d["required"] if row["product"] == needed]
+                require(rows, f"operation requires a declaration for {needed}")
+                try:
+                    _, product_version = installed(
+                        needed, p, r, absolute_path_only=(needed == "critx-runners")
+                    )
+                except Unavailable as e:
+                    raise Diagnostic(f"{needed} not installed; put the declared version on PATH.") from e
+                require(all(in_range(row["range"], product_version) for row in rows),
+                        f"{needed} outside interface range; select a version listed in {unit}/compat.json.")
+            def workflow():
+                configured = os.environ.get("CRITX_QUALIFICATION_WORKFLOW")
+                if configured:
+                    path = Path(configured)
+                    require(path.is_absolute() and path.is_file(), "Select the absolute candidate Workflow executable")
+                    p.env["PATH"] = str(path.parent) + os.pathsep + p.env["PATH"]
+                binary, version = installed("critx-workflow", p, r, absolute_path_only=True)
+                require(not configured or Path(binary).samefile(configured), "Selected Workflow executable differs")
+                specs = [row for row in d["required"] + d["optional"] if row["product"] == "critx-workflow"]
+                require(specs and all(in_range(row["range"], version) for row in specs),
+                        "Workflow outside the declared version range")
+                p.workflow = binary
+                if unit in MCP_OPERATIONS:
+                    sibling = Path(binary).with_name("critx-workflow-mcp" + (".exe" if os.name == "nt" else ""))
+                    if not sibling.is_file():
+                        raise Unavailable("Workflow MCP is missing beside the selected CLI")
+                    server, server_version = installed("critx-workflow-mcp", p, r, absolute_path_only=True)
+                    require(sibling.samefile(server) and server_version == version,
+                            "Select matching Workflow CLI and MCP executables from the same directory.")
+                    p.workflow_mcp = server
+
+            if unit in ("plugins/herdr", "plugins/pi", "plugins/omp"):
+                workflow()
+            if host in ("pi", "omp"):
+                project = p.root / "project"
+                project.mkdir()
+                (project / "fixture.txt").write_bytes(b"fixture")
+                p.env["GIT_CEILING_DIRECTORIES"] = str(p.root)
+            if unit == "plugins/herdr":
+                detail = herdr(p, exe)
+            elif unit in ("plugins/agy", "plugins/codex"):
+                from hosts import agy, codex, hook_python
+
+                interpreter = hook_python(p, r)
+                workflow()
+                detail = (agy if unit == "plugins/agy" else codex)(p, exe, interpreter)
+            elif unit == "plugins/claude-code":
+                try:
+                    node, node_version = installed("node", p, r)
+                except Unavailable as e:
+                    raise Diagnostic("Claude Code hook needs Node.js >=22 on PATH") from e
+                require(semver(node_version) >= semver("22.0.0"), f"Claude Code hook needs Node.js >=22 on PATH; found {node_version}")
+                workflow()
+                detail = claude(p, exe, node)
+            elif unit == "plugins/omp":
+                from hosts import omp_commands
+
+                detail = omp_commands(p, exe)
+            elif unit == "plugins/pi":
+                from hosts import pi_commands
+
+                detail = pi_commands(p, exe)
+            elif unit == "plugins/vibe":
+                from hosts import vibe_tools
+
+                workflow()
+                detail = vibe_tools(p, exe)
+            else:
+                raise Diagnostic(f"{unit}: no compatibility adapter; check the unit declaration.")
+            if host not in ("omp", "pi", "herdr"):
+                actor = p.performed_by.get(ENTRY_POINTS[host])
+                p.observe("inspection", actor, detail)
+            exercise_lifecycle(p, host)
+            require(set(observed) == set(operations), "Incomplete operation observations")
+    except Unavailable as e:
+        outcome, reason = "not_run", location(e)
+    except (KeyError, IndexError, AttributeError, TypeError, ValueError, OSError, RuntimeError, sp.SubprocessError) as e:
+        reason = failure(e)
+        if len(observed) == len(operations):
+            # A teardown or final fixture assertion failed.
+            observed.clear()
+    results = []
+    for operation in operations:
+        actor, detail = observed.get(operation, ("not_observed", reason))
+        actors = {k: v for k, v in r["performed_by"].items() if k not in operations}
+        actors[operation] = actor
+        status = {"host": "passed", "harness": "observed_with_harness"}.get(actor, outcome)
+        results.append(dict(r, result=status, operation=operation, target=plat, actor=actor,
+                            performed_by=actors, detail=detail))
+    return results
+
+
+def main():
+    parser = Parser(description=__doc__)
+    parser.add_argument("unit", choices=OPERATIONS)
+    parser.add_argument("--host")
+    parser.add_argument(
+        "--catalog", type=Path, default=os.environ.get("CRITX_CASE_CATALOG")
+    )
+    parser.add_argument(
+        "--work", type=Path, default=os.environ.get("COMPAT_WORK", ROOT / ".scratch")
+    )
+    parser.add_argument(
+        "--receipts", type=Path
+    )
+    parser.add_argument("--validate", action="store_true")
+    args = parser.parse_args()
+    d = declaration(args.unit)
+    if args.validate and not args.catalog:
+        args.catalog = ROOT.parent / "critx-workflow/crates/critx-runners/catalog/cases"
+    selected = cases(args.unit, d, catalog_rows(args.catalog)) if args.catalog else {}
+    cat_sha = catalog_digest(args.catalog) if args.catalog else None
+    if not args.catalog:
+        emit(sys.stderr, "Warning: no runner catalog selected. Local observations only; supply --catalog to check case mappings.")
+    if args.validate:
+        emit(sys.stdout, "catalog: " + " ".join(location(case) for case in selected))
+        return 0
+    args.work.mkdir(parents=True, exist_ok=True)
+    args.receipts = args.receipts or args.work / "receipts"
+    args.receipts.mkdir(parents=True, exist_ok=True)
+    failed = False
+    if args.host and args.host not in {h["id"] for h in d["hosts"]}:
+        parser.error("unit does not declare this host")
+    for h in d["hosts"]:
+        if args.host and args.host != h["id"]:
+            continue
+        for r in run_unit(args.unit, d, h, args.work.resolve()):
+            r["cases"] = [i for i, row in selected.items() if row["host"] == h["id"]]
+            r["observed_at"] = datetime.now(timezone.utc).isoformat(timespec="microseconds")
+            r["catalog_checked"] = bool(args.catalog)
+            r["catalog_sha256"] = cat_sha
+            name = (
+                "-".join(
+                    [
+                        args.unit.replace("/", "-"),
+                        h["id"],
+                        r["operation"],
+                        r["observed_at"].replace(":", "").replace("+", "-"),
+                    ]
+                )
+                + ".json"
+            )
+            file = args.receipts / name
+            with file.open("x", encoding="utf-8") as out:
+                json.dump(r, out, indent=2)
+                out.write("\n")
+            emit(sys.stdout, f"{r['result']}: {args.unit} {r['operation']} — {location(r['detail'])} — {location(file if args.receipts != args.work / 'receipts' else name)}")
+            failed |= r["result"] not in ("passed", "observed_with_harness", "not_run")
+    return int(failed)
+
+
+if __name__ == "__main__":
+    sys.exit(run("Compatibility check", main))

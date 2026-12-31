@@ -1,0 +1,5 @@
+# Keep scripts runnable in Bash/WSL even when Git for Windows uses autocrlf.
+* text=auto eol=lf
+*.ttf binary
+*.woff2 binary
+**/*.png binary

@@ -1,0 +1,50 @@
+{
+  "unit": "plugins/claude-code",
+  "version": "0.2.0",
+  "declaration_sha256": "01b3f4e8f4951aea38cd75794817aa134a8c5d0a9f0e941e6682b8a57d1a37c9",
+  "host": "claude-code",
+  "host_version": "2.1.332",
+  "needed": {
+    "lower": "2.1.304",
+    "lower_inclusive": true,
+    "upper": "2.2.0",
+    "upper_inclusive": false
+  },
+  "platform": "linux-x86_64-native",
+  "products": {
+    "critx-runners": {
+      "version": "0.2.0",
+      "sha256": "0d95fc89205e69eeabb9ac7d0e75e481ca75d0b1b91adc33e0d8851961416043"
+    },
+    "node": {
+      "version": "22.23.5",
+      "sha256": "35099f353b033eb13ccd2bdb0d55a7cc1a30ee5df45c98a4a4042370c36b73b6"
+    }
+  },
+  "disabled": [],
+  "performed_by": {
+    "version probe": "host",
+    "stage marketplace": "harness",
+    "session": "not_observed",
+    "PostToolUse": "harness",
+    "refusal display": "not_observed",
+    "list plugins": "host",
+    "validate marketplace": "host",
+    "add marketplace": "host",
+    "install plugin": "host",
+    "list enabled plugin": "host",
+    "check installed hook registration": "harness",
+    "stage fixture Edit event": "harness",
+    "observe binding refusal from hook": "harness"
+  },
+  "os_release": "7.3.6-3-cachyos",
+  "unit_sha256": "9c76ee71dece5d737a003aa6ddc246955f20a36105a30cfd41aaffeba1fc2f86",
+  "result": "observed_with_harness",
+  "detail": "Claude Code validated and added the marketplace, installed the plugin, and listed it as enabled; the harness checked the installed PostToolUse registration, invoked its command directly with a fixture Edit event, and observed the binding refusal returned by the hook via critx-runners",
+  "cases": [
+    "claude-plan-binding"
+  ],
+  "operation": "PostToolUse",
+  "observed_at": "2026-12-02T06:13:35.704449+00:00",
+  "catalog_checked": true
+}

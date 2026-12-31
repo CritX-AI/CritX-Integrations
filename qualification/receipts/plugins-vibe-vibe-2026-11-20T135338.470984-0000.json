@@ -1,0 +1,21 @@
+{
+  "unit": "plugins/vibe",
+  "version": "0.1.0",
+  "declaration_sha256": "ad0604720aa3344fd338c606b6b0cf0cf0bea2e3d985a077a0e3bbf9df57d3e8",
+  "host": "vibe",
+  "host_version": "3.1.2",
+  "needed": {
+    "exact": "3.1.2"
+  },
+  "platform": "linux-x86_64-native",
+  "products": {},
+  "disabled": [],
+  "os_release": "7.3.4-1-cachyos",
+  "unit_sha256": "a074c24e242d88350d76a17e83e377a28760c57b24353e7e26dbbe95817d878d",
+  "result": "passed",
+  "detail": "Vibe resolver discovered the plugin; harness started its server, which listed review_artifacts and refused an unknown tool",
+  "cases": [],
+  "operation": "list-tools",
+  "observed_at": "2026-11-20T13:53:38.470984+00:00",
+  "catalog_checked": false
+}

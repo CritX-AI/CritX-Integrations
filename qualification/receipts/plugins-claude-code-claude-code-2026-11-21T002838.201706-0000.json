@@ -1,0 +1,31 @@
+{
+  "unit": "plugins/claude-code",
+  "version": "0.2.0",
+  "declaration_sha256": "70d137131ee3644cbf89e2fff1ea6c48d0bf75a3af71ae0c24ddd1b8565447ff",
+  "host": "claude-code",
+  "host_version": "2.1.327",
+  "needed": {
+    "lower": "2.1.304",
+    "lower_inclusive": true,
+    "upper": "2.2.0",
+    "upper_inclusive": false
+  },
+  "platform": "linux-x86_64-native",
+  "products": {
+    "critx-runners": {
+      "version": "0.2.0",
+      "sha256": "5c30cc31363376dde1b8c6ac885207fb9630c768031aa5682f0ea76cac59ba12"
+    }
+  },
+  "disabled": [],
+  "os_release": "7.3.4-1-cachyos",
+  "unit_sha256": "78ecc8d7d7d20bef3612b602765fd2d30aff35eef2c2f65a0def677b731275ea",
+  "result": "passed",
+  "detail": "installed by Claude Code; harness ran the registered PostToolUse command with a fixture Edit event and observed the binding refusal",
+  "cases": [
+    "claude-plan-binding"
+  ],
+  "operation": "PostToolUse",
+  "observed_at": "2026-11-21T00:28:38.201706+00:00",
+  "catalog_checked": true
+}

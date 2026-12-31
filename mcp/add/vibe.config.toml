@@ -1,0 +1,17 @@
+[[mcp_servers]]
+name = "regen"
+transport = "stdio"
+command = "/absolute/bin/regen"
+args = ["mcp"]
+
+[[mcp_servers]]
+name = "critx-workflow"
+transport = "stdio"
+command = "/absolute/foundation-0.4.0/bin/critx-workflow-mcp"
+args = ["--root", "/absolute/workspace"]
+
+[[mcp_servers]]
+name = "critx-cert"
+transport = "stdio"
+command = "/absolute/foundation-0.4.0/bin/critx-cert-mcp"
+args = ["--root", "/absolute/examination"]

@@ -1,0 +1,216 @@
+# The host selects a preset. Each role's agent runs the worker.
+[defaults]
+host = "omp"
+agent = "codex"
+speed = "standard"
+max_time = "5h"
+write_roots = ["rc-next"]
+
+[roles.review]
+agent = "agy"
+model = "gemini-4-neon-xhigh"
+effort = "xhigh"
+access = "read"
+isolated = true
+summary = "technical review by Gemini"
+
+[roles.review-add]
+agent = "agy"
+model = "gemini-4-neon-xhigh"
+effort = "xhigh"
+access = "read"
+isolated = true
+summary = "Gemini review of frozen critx.add-bundle/2 originals and GSN defeaters only"
+
+[roles.review-gpt]
+agent = "codex"
+model = "gpt-6.3-astra"
+effort = "high"
+access = "read"
+isolated = true
+summary = "technical review by GPT"
+
+[roles.review-mistral]
+agent = "vibe"
+model = "mistral-5-0-flash"
+effort = "high"
+access = "read"
+isolated = true
+summary = "technical review by Mistral"
+
+[roles.critic]
+agent = "omp"
+profile = "critx-critic"
+effort = "high"
+access = "read"
+isolated = true
+summary = "plan and governance criticism"
+
+[roles.formal]
+agent = "codex"
+model = "gpt-6.3-astra"
+effort = "max"
+access = "write"
+summary = "formalization, proofs and model work"
+
+[roles.implement-codex]
+agent = "codex"
+model = "gpt-6.3-astra"
+effort = "high"
+access = "write"
+sandbox = true
+summary = "sandboxed edits; caller runs guarded Cargo and commits"
+
+[roles.implement]
+agent = "codex"
+model = "gpt-6.3-astra"
+effort = "high"
+access = "write"
+summary = "larger implementation and testing"
+
+[roles.implement-add]
+agent = "codex"
+model = "gpt-6.3-astra"
+effort = "max"
+access = "write"
+summary = "GSN design with a fenced worktree, critx.repo-brief/1 observations and affected checks"
+
+[roles.implement-kernel]
+agent = "codex"
+model = "gpt-6.3-astra"
+effort = "max"
+access = "write"
+summary = "critx-wire and kernel optimization"
+
+[roles.implement-small]
+agent = "codex"
+model = "gpt-6.3-astra"
+effort = "medium"
+access = "write"
+summary = "small, well-specified changes"
+
+[roles.implement-security]
+agent = "codex"
+model = "gpt-6-sol"
+daybreak = true
+effort = "high"
+access = "write"
+summary = "security-conscious implementation and trust boundaries"
+
+[roles.implement-visual]
+agent = "codex"
+model = "gpt-6.3-astra"
+effort = "high"
+access = "write"
+summary = "visual, UX and diagram implementation"
+
+[roles.implement-writing]
+agent = "agy"
+model = "gemini-4-neon-high"
+effort = "high"
+access = "write"
+summary = "documentation, guide and prose improvements by Gemini"
+
+[roles.helper-fast]
+agent = "codex"
+model = "gpt-6-luna"
+speed = "fast"
+effort = "high"
+access = "read"
+isolated = true
+summary = "scoped verification and extraction"
+
+# Each preset starts from the roles above, including deliberate.
+[hosts.omp]
+default = "default"
+
+[hosts.omp.presets.default]
+
+[hosts.omp.presets.deliberate]
+implement = { effort = "xhigh" }
+implement-visual = { effort = "xhigh" }
+implement-codex = { effort = "xhigh" }
+implement-security = { effort = "xhigh" }
+implement-small = { effort = "high" }
+implement-writing = { model = "gemini-4-neon-xhigh", effort = "xhigh" }
+review-gpt = { effort = "xhigh" }
+review-mistral = { effort = "max" }
+
+[hosts.codex]
+default = "default"
+
+[hosts.codex.presets.default]
+
+[hosts.codex.presets.deliberate]
+implement = { effort = "xhigh" }
+implement-visual = { effort = "xhigh" }
+implement-codex = { effort = "xhigh" }
+implement-security = { effort = "xhigh" }
+implement-small = { effort = "high" }
+implement-writing = { model = "gemini-4-neon-xhigh", effort = "xhigh" }
+review-gpt = { effort = "xhigh" }
+review-mistral = { effort = "max" }
+
+# Give GPT review of Gemini work the higher effort in both presets.
+[hosts.agy]
+default = "default"
+
+[hosts.agy.presets.default]
+review-gpt = { effort = "xhigh" }
+
+[hosts.agy.presets.deliberate]
+implement = { effort = "xhigh" }
+implement-visual = { effort = "xhigh" }
+implement-codex = { effort = "xhigh" }
+implement-security = { effort = "xhigh" }
+implement-small = { effort = "high" }
+implement-writing = { model = "gemini-4-neon-xhigh", effort = "xhigh" }
+review-gpt = { effort = "xhigh" }
+review-mistral = { effort = "max" }
+
+# Use high effort for small edits on Claude hosts. No Claude worker.
+[hosts.claude]
+default = "default"
+
+[hosts.claude.presets.default]
+implement-small = { effort = "high" }
+
+[hosts.claude.presets.deliberate]
+implement = { effort = "xhigh" }
+implement-visual = { effort = "xhigh" }
+implement-codex = { effort = "xhigh" }
+implement-security = { effort = "xhigh" }
+implement-small = { effort = "high" }
+implement-writing = { model = "gemini-4-neon-xhigh", effort = "xhigh" }
+review-gpt = { effort = "xhigh" }
+review-mistral = { effort = "max" }
+
+[hosts.vibe]
+default = "default"
+
+[hosts.vibe.presets.default]
+
+[hosts.vibe.presets.deliberate]
+implement = { effort = "xhigh" }
+implement-visual = { effort = "xhigh" }
+implement-codex = { effort = "xhigh" }
+implement-security = { effort = "xhigh" }
+implement-small = { effort = "high" }
+implement-writing = { model = "gemini-4-neon-xhigh", effort = "xhigh" }
+review-gpt = { effort = "xhigh" }
+review-mistral = { effort = "max" }
+
+[hosts.pi]
+default = "default"
+
+[hosts.pi.presets.default]
+
+[hosts.pi.presets.deliberate]
+implement = { effort = "xhigh" }
+implement-visual = { effort = "xhigh" }
+implement-codex = { effort = "xhigh" }
+implement-security = { effort = "xhigh" }
+implement-small = { effort = "high" }
+implement-writing = { model = "gemini-4-neon-xhigh", effort = "xhigh" }
+review-gpt = { effort = "xhigh" }
+review-mistral = { effort = "max" }

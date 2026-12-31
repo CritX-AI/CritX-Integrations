@@ -1,0 +1,21 @@
+{
+  "format": "regen.site-config/1",
+  "site_id": "critx-argent",
+  "site": {"title": "CritX Argent", "base_url": "https://argent.invalid/", "default_language": "en"},
+  "languages": [{"code": "en", "name": "English", "direction": "ltr", "data": "argent.json"}],
+  "shared": "argent.json",
+  "pages": [
+    {"translation_id": "index", "language": "en", "slug": "", "template": "templates/index.html.tera", "data": "argent.json"},
+    {"translation_id": "vscodium-dark", "language": "en", "slug": "dark", "file": "vscodium.json", "media_type": "application/json", "template": "templates/vscodium-dark.json.tera", "data": "argent.json"},
+    {"translation_id": "vscodium-light", "language": "en", "slug": "light", "file": "vscodium.json", "media_type": "application/json", "template": "templates/vscodium-light.json.tera", "data": "argent.json"},
+    {"translation_id": "omp-dark", "language": "en", "slug": "dark", "file": "critx-argent-dark.json", "media_type": "application/json", "template": "templates/omp.json.tera", "data": "argent.json"},
+    {"translation_id": "omp-light", "language": "en", "slug": "light", "file": "critx-argent-light.json", "media_type": "application/json", "template": "templates/omp.json.tera", "data": "argent.json"},
+    {"translation_id": "herdr-dark", "language": "en", "slug": "dark", "file": "herdr.toml", "media_type": "application/toml", "template": "templates/herdr.toml.tera", "data": "argent.json"},
+    {"translation_id": "herdr-light", "language": "en", "slug": "light", "file": "herdr.toml", "media_type": "application/toml", "template": "templates/herdr.toml.tera", "data": "argent.json"},
+    {"translation_id": "ansi-dark", "language": "en", "slug": "dark", "file": "ansi-env.sh", "media_type": "text/x-shellscript", "template": "templates/ansi-env.sh.tera", "data": "argent.json"},
+    {"translation_id": "ansi-light", "language": "en", "slug": "light", "file": "ansi-env.sh", "media_type": "text/x-shellscript", "template": "templates/ansi-env.sh.tera", "data": "argent.json"}
+  ],
+  "assets": [],
+  "mode": "offline",
+  "adapted_origins": []
+}

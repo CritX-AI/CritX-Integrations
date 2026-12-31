@@ -1,0 +1,1719 @@
+{
+  "format": "critx.assurance-case/2",
+  "case": {
+    "id": "critx-integrations",
+    "title": "CritX Integrations assurance case",
+    "subject": "Foundation 0.4.0 workspace orientation, assigned writes, affected checks, memory isolation, delegation, offline ADD examination and operation-specific evidence across seven integrations",
+    "root_goal": "G1",
+    "revision": {
+      "number": 29,
+      "predecessor_sha256": "sha256:79ffd1c43e3f76be1a4934d1809c8ce469a5aae66576bcc954b26cfea94d4712"
+    },
+    "modules": []
+  },
+  "nodes": [
+    {
+      "id": "G1",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "Under the stated launch conditions, the seven integrations separate workspace orientation, assigned edits, verification requests and offline examination. They keep writer archives separate from protected review and credit each qualified operation to the actor that performed it.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "C1",
+      "kind": "context",
+      "statement": "An ordinary writer can retrieve the current Workflow brief. Startup notices carry snapshot metadata and a retrieval handle. Codex callers initiate retrieval through delegation or MCP. A scoped writer has a worktree assignment. The editor hooks cover declared file events with hooks enabled. A saved-record diagnostic leaves the edit in place. A pending request records changed keys and confers no verification or release authority.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "cites": [
+        {
+          "path": "plugins/agy/README.md",
+          "sha256": "sha256:90f891759e434fe9a71e7a53a2f803665ad72af76feec24ac04cfac08284336e"
+        },
+        {
+          "path": "plugins/agy/install.py",
+          "sha256": "sha256:ec12813f97f0dddaed8b911975a311d98e1629b90aa2000226bfa5c24f987d86"
+        },
+        {
+          "path": "plugins/agy/tests/test_agy_hook.py",
+          "sha256": "sha256:612de5b743f3f8b2c3e1a65e70fd5ba5f8e3174295cc99a40b093f284d624389"
+        },
+        {
+          "path": "plugins/claude-code/README.md",
+          "sha256": "sha256:c7b7669faf6c18e97490941f2b438ed0c9514f1e3d9435680e46e7709c117775"
+        },
+        {
+          "path": "plugins/claude-code/compat.json",
+          "sha256": "sha256:f616328029ad2ccf3c87972580580afd79a971f878be21de59f3c723ad15ebe8"
+        },
+        {
+          "path": "plugins/claude-code/plugins/critx-hephaestus/README.md",
+          "sha256": "sha256:18fe90131ca04a880645e827d97ddae046f277fb5b8bbd43f5d3efbdb420562b"
+        },
+        {
+          "path": "plugins/claude-code/plugins/critx-hephaestus/hooks/hooks.json",
+          "sha256": "sha256:62d07ddd305302a596a5e9f441fdc81d09e980ec60314c2c14e35f7918da340e"
+        },
+        {
+          "path": "plugins/claude-code/plugins/critx-hephaestus/hooks/io.cjs",
+          "sha256": "sha256:723d081394edcea8f89293103585b6e9149ed06a47a0e3086aaac802973b6a73"
+        },
+        {
+          "path": "plugins/claude-code/scripts/with_gpt_proxy.py",
+          "sha256": "sha256:61f060e4efc41e515984722821da72d5ce7f80d57839b03c58d5bea8f9293396"
+        },
+        {
+          "path": "plugins/claude-code/tests/hook.test.cjs",
+          "sha256": "sha256:137fda49d3456466b35c21f02055044fe27f42fc55cd272a1a4677489a4e91f1"
+        },
+        {
+          "path": "plugins/codex/NOTICE.md",
+          "sha256": "sha256:27072fca8ade97a16263646c82c9bdcf150709a19d60e1022d9c67e892e728c4"
+        },
+        {
+          "path": "plugins/codex/README.md",
+          "sha256": "sha256:44af07627dd8e344585b60ee51b1464c4368d0ac1529a46a3d77800c99689750"
+        },
+        {
+          "path": "plugins/codex/compat.json",
+          "sha256": "sha256:32f15fb6c058de0ed49b5880528ebba4c68bdbbcfdac8615360b6f3da04ba344"
+        },
+        {
+          "path": "plugins/codex/fixtures/wrong-binding/.critx/installed/profiles/release/1.0.0.json",
+          "sha256": "sha256:c36217833a119bd6003b1ba9592fbed7ffd4d7e29667742035e6ced036db3d8c"
+        },
+        {
+          "path": "plugins/codex/fixtures/wrong-binding/family-map.json",
+          "sha256": "sha256:58c55a95e4e63c8ff8e52ee56ce0088b7ab839dbe25f6affdfadc53bdcd3bc58"
+        },
+        {
+          "path": "plugins/codex/fixtures/wrong-binding/guidelines.lock",
+          "sha256": "sha256:14fffb7bc18c5464dd8232e4a4501751ba506ad24cbba35c4943416ef5c455f3"
+        },
+        {
+          "path": "plugins/codex/fixtures/wrong-binding/plan.json",
+          "sha256": "sha256:d95713c5586f62c10502a1141f7b4ac503b683718ad7539ddde5546ed01338ea"
+        },
+        {
+          "path": "plugins/codex/fixtures/wrong-binding/policy.json",
+          "sha256": "sha256:899271262d4af14090e766d256677163e0e46284e2444906791795ab3352a29c"
+        },
+        {
+          "path": "plugins/codex/fixtures/wrong-binding/repo/src/lib.rs",
+          "sha256": "sha256:df7e70e5021544f4834bbee64a9e3789febc4be81470df629cad6ddb03320a5c"
+        },
+        {
+          "path": "plugins/codex/fixtures/wrong-binding/tool.toml",
+          "sha256": "sha256:acc8da653dd32c99284e464154c5d5b5de74cb5b967d606b3be954e6fe9bb874"
+        },
+        {
+          "path": "plugins/codex/hooks.json",
+          "sha256": "sha256:2ff998760f0854870bc6a84c65042e45fe5d2dc271a447cbbf801ad6b1610bc6"
+        },
+        {
+          "path": "plugins/codex/tests/test_codex_hook.py",
+          "sha256": "sha256:2f676b35ab7bdfdb8bf6b6bb7b45702a6604dd88dadc55dc391b04fc1f504a9a"
+        },
+        {
+          "path": "plugins/herdr/README.md",
+          "sha256": "sha256:2d3155646e1f9b37bf10080cfa26cf5429509594346ccb146bdf081525705f63"
+        },
+        {
+          "path": "plugins/herdr/compat.json",
+          "sha256": "sha256:fae2079e7b8daaeb80af7c5658be1f54c78611d1cb5aae541c90a13f7afe7634"
+        },
+        {
+          "path": "plugins/omp/README.md",
+          "sha256": "sha256:bd6d9b6532d417aa86f9d9cbb20c497e71949173d2927d11112f3680e022a2c2"
+        },
+        {
+          "path": "plugins/omp/agents/critx-coordinator.md",
+          "sha256": "sha256:47d77dfaa39f10567f09c8a3a7b74383872b515d7a9e0b9e714470784ed1bd0d"
+        },
+        {
+          "path": "plugins/omp/agents/critx-integrator.md",
+          "sha256": "sha256:74fd38f477000c16cc1dd864a75da644dbbd89a42fa5226624dfb894d09262e8"
+        },
+        {
+          "path": "plugins/omp/agents/critx-memory-custodian.md",
+          "sha256": "sha256:d250d8d17aba45360fffe5773935c1a816d7b11963f6968ac6197eaac8de4c77"
+        },
+        {
+          "path": "plugins/omp/agents/critx-planner.md",
+          "sha256": "sha256:979ab6e160286267cfaf2f826b8cfbfc24cd902dbde05f32d5a99395d7a7dcdb"
+        },
+        {
+          "path": "plugins/omp/agents/critx-validator.md",
+          "sha256": "sha256:423914431b7df285f0fd29a3d414dfa192921dc76ffbd52652cec3084de857d7"
+        },
+        {
+          "path": "plugins/omp/extensions/critx/memory-policy.test.ts",
+          "sha256": "sha256:16a937cfd026a9e887352cf71023c73a76cb979afb9a91930d419b16f90f2038"
+        },
+        {
+          "path": "plugins/omp/extensions/critx/recall.test.ts",
+          "sha256": "sha256:44e0a56e4d2277447702b2fa613f9dd8403c0c2ff8f57cf097cbbec696f6b470"
+        },
+        {
+          "path": "plugins/pi/NOTICE.md",
+          "sha256": "sha256:40e49d674439501acf1774d639130749ef00359c08e22c52842e878de3ccad4b"
+        },
+        {
+          "path": "plugins/pi/README.md",
+          "sha256": "sha256:92ecc795ea81798a047370c856599c973adc7d0003af719e8fec919e34d7a566"
+        },
+        {
+          "path": "plugins/pi/extensions/resident.ts",
+          "sha256": "sha256:1cfacb6de90dce779982a7a9cf969be3de9ac519c7ad5cd6e2ea13f6e919a6d7"
+        },
+        {
+          "path": "plugins/pi/tests/plan.test.mjs",
+          "sha256": "sha256:21621cc09b0b681547ccbcf315f72c569f10993fdc1712a08005614cd2917435"
+        },
+        {
+          "path": "plugins/vibe/QUICKSTART.md",
+          "sha256": "sha256:432d26085287c20d8664bd7f6d99387ac0f4288e385c4ec7ad8c386ad28256a0"
+        },
+        {
+          "path": "plugins/vibe/README.md",
+          "sha256": "sha256:20a6e7a19a037e12c9ed488f9da9a3f1b8c9c17fd82ca0fc1b5e50faac8e3753"
+        },
+        {
+          "path": "plugins/vibe/ai.mistral.vibe/knowledge/critx-formats/KNOWLEDGE.md",
+          "sha256": "sha256:18c87e337c57f94a16ef3a97fa023578011dfc453415e52caabbef0ab980ee92"
+        },
+        {
+          "path": "plugins/vibe/compat.json",
+          "sha256": "sha256:62ff2b47de7d70c0b188885bca7a77ce7e8c9576f175c8f5b007eea95c986505"
+        },
+        {
+          "path": "plugins/vibe/plugin.json",
+          "sha256": "sha256:1f4910613176fb5febfd3fbaa98498a5e840c4fae00f323f59fe6d7a59aa0095"
+        },
+        {
+          "path": "plugins/vibe/skills/independent-review/SKILL.md",
+          "sha256": "sha256:762f2b716abae8ed4b431e1a5eb85060a604fcb01ab5dbaaef6147eb00048bd2"
+        },
+        {
+          "path": "plugins/agy/hooks.json",
+          "sha256": "sha256:9d4a450bddc94a50be26a4347f13b2ab488b1d50ae642e36d04a38691dfc1f18"
+        },
+        {
+          "path": "plugins/agy/compat.json",
+          "sha256": "sha256:f0ed475716c76dd884101dc3a529c0ad80dcaa55659a0e704c24ec3a3170ab51"
+        },
+        {
+          "path": "plugins/vibe/ARCHITECTURE.md",
+          "sha256": "sha256:6501d9d8290844e6053cb41253ae65600912ac8cbf7cbf091a255ce45b7e670b"
+        },
+        {
+          "path": "plugins/vibe/fixtures/list_tools.py",
+          "sha256": "sha256:0b10c2ab86a6898b8025ce567ab91c8cb67398ace22c3602efc7a7f7394e25d8"
+        },
+        {
+          "path": "plugins/omp/extensions/critx/worktree.test.ts",
+          "sha256": "sha256:5574f7d9e11e214a0e2ae29b86bcdefc60d072cb15ae2f7a9e684fc3a7936454"
+        },
+        {
+          "path": "plugins/omp/extensions/critx/file-operations.ts",
+          "sha256": "sha256:4782fcb71277113d8cfbc683535e8a18138e6f66f73996079c7756e4cdb485fc"
+        },
+        {
+          "path": "plugins/vibe/ai.mistral.vibe/agents/critx-reviewer.toml",
+          "sha256": "sha256:89a664934a8712fbaeb2deedff9b432cb7b5f9bea6e5a494a2b25da598b681fe"
+        }
+      ]
+    },
+    {
+      "id": "A1",
+      "kind": "assumption",
+      "statement": "AoU-1 through AoU-6 apply. The machine, account, OS, filesystem, Git and pinned offline toolchains are trusted, with one writer per worktree and local state and no local adversary. The launcher supplies the matching worktree and fence assignment, uses a private projection with reconciliation for delegated writes or limits the worker to read-only planning, and selects a reviewer from a different family than the actual author. Protected profiles receive frozen inputs without an archive-bearing MCP registration. The owner controls runner enrollment, acceptance and publication.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "C3",
+      "kind": "context",
+      "statement": "The 26 Linux x86_64 receipts from December 30, 2026, match the current unit, harness and catalog digests. They record startup and brief inspection by Pi and OMP, affected preview by OMP and status and brief inspection by Herdr. The harness performed the other 19 operations. Receipts identify host versions and applicable product binaries. Test sources and optional model probes confer no host credit. Native write prevention, post-edit delivery, Herdr event delivery, live compaction and Claude Code strict MCP session loading remain unobserved. No current host claim covers macOS, Windows or WSL2.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "cites": [
+        {
+          "path": "delegation/README.md",
+          "sha256": "sha256:d3bb3e20547ad9844c12d46ce93d29508424c5c0d78a00f5e03c53f8013852c4"
+        },
+        {
+          "path": "docs/integration-testing.md",
+          "sha256": "sha256:cb0712a25af4822f5a58d1024a1057537dbbe36da2cf0a6a2289e04f1b8cd10f"
+        },
+        {
+          "path": "docs/harness-matrix.md",
+          "sha256": "sha256:fc40bf6cdc8619879636e6d83d441824b126158aef9b45446c43ea273342d4cb"
+        },
+        {
+          "path": "COMPATIBILITY.md",
+          "sha256": "sha256:eb6342ad7bc01e7a43947b2a65ca83e125a67820c9f0948ba2a4478e9f008a9b"
+        },
+        {
+          "path": "ci/render-compat",
+          "sha256": "sha256:c959596a4fb0861900812a40d8c95a8b84eb32575a96807dd3561c24a9e9c69a"
+        },
+        {
+          "path": "ci/affected",
+          "sha256": "sha256:e75cf2ea082caa492244f3f6e207dcaba57c8dd5912169b877e420c7662017f7"
+        },
+        {
+          "path": "plugins/omp/compat.json",
+          "sha256": "sha256:d2fce2d33787e5aade638be49d88b68978157fc45e3af55e9856a8c9c7b1b4ec"
+        },
+        {
+          "path": "plugins/omp/extensions/critx-context.ts",
+          "sha256": "sha256:c90c4a59475818815910b85a36c42a2596fbd0aca99fd91bef15a652e2022c54"
+        },
+        {
+          "path": "plugins/omp/fixtures/omp-outgoing-context.ts",
+          "sha256": "sha256:24a88d54001f798b6a2a6e22a8b70ffb692e24a785d354e3c897d46f943335ab"
+        },
+        {
+          "path": "plugins/pi/compat.json",
+          "sha256": "sha256:4de892e4369c8542c6e1e7da6a7de580039e60f00a3a5be619915d3065c8d1a0"
+        },
+        {
+          "path": "plugins/pi/extensions/critx-context.ts",
+          "sha256": "sha256:201808ee7536d596012f63b0c83a55a7aaef23aa47cabae11c48413ef9a5c756"
+        },
+        {
+          "path": "plugins/pi/index.js",
+          "sha256": "sha256:5646dcd66a7cab6883f3ab98127fe36daf21c0d1e1151ccb10e82f13a12c585f"
+        },
+        {
+          "path": "plugins/pi/package.json",
+          "sha256": "sha256:f20a9e4fe685cab423074b9722ccadb13ee74a71b7333e41b8d840d7d3ac2d04"
+        },
+        {
+          "path": "plugins/pi/tests/live.test.mjs",
+          "sha256": "sha256:616c3bb09fd17bfff3f694ca4f7c14a42b30115aae5306f8474e33585ffa2a29"
+        },
+        {
+          "path": "plugins/pi/tests/exercise.ts",
+          "sha256": "sha256:9d9aaa240d951d25e7b2d6cbf0f70cfa2664d1e5c7731b7767dbf10675099183"
+        },
+        {
+          "path": "plugins/pi/tests/inspect.ts",
+          "sha256": "sha256:a7d144f501f197d54b339a2cf746965bfb35610f3a835fa4bcba60639cac8477"
+        },
+        {
+          "path": "plugins/pi/tsconfig.json",
+          "sha256": "sha256:c9e5b1633ebebe242fd5201b909ce2e5ff36811a436bf1babe4e398ad6934db3"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "sha256": "sha256:34ada84e9551db8de9b9dbddc7e9f4bff66d662352db7294fe58e06e83af851d"
+        },
+        {
+          "path": "MAINTAINERS.md",
+          "sha256": "sha256:8e7cf6c37abaf834b44b60575fb3b61076cce2419910e468ad691187260b9590"
+        },
+        {
+          "path": "qualification/compat.schema.json",
+          "sha256": "sha256:b85e931acd9c40a6fc828c24d8da58714c808de9c3b50b0d9a5b1a35cd99673d"
+        },
+        {
+          "path": "qualification/table.md.tmpl",
+          "sha256": "sha256:634dd2c45d7b3f95dc4fb32ef123c108eeba385eb2c277b7d807a53b254e4572"
+        },
+        {
+          "path": "qualification/test_isolation.py",
+          "sha256": "sha256:4da45eb1be054516d2da2102b07519367cc637619de02d2d19a8edbb21422155"
+        },
+        {
+          "path": "qualification/test_live_harnesses.py",
+          "sha256": "sha256:5dbc227fa43fb065346f24a5b519e76abe6949b7bbdab1ad55deba9fadf99480"
+        },
+        {
+          "path": "qualification/README.md",
+          "sha256": "sha256:fdd51a6fa9f9ccd42e9c73416d88285a23ac8e168e981a8d02bbca1196a4753f"
+        },
+        {
+          "path": "ci/cert_gate.py",
+          "sha256": "sha256:c4c038479faf2c7722ba6884696c63dfc2e6cff9e93d73f751fb6599baa6c030"
+        },
+        {
+          "path": "critx-guidelines.lock",
+          "sha256": "sha256:3dd1241d8cb4ebcc42f1966f401bcc58ed2589455fa2a08b5e47dc1254961af7"
+        },
+        {
+          "path": "qualification/windows_job.py",
+          "sha256": "sha256:9a08cbf0d78583bb9b2cb64e41df6c3dd3f7be43d9f244eafd4c3f6d743d026a"
+        },
+        {
+          "path": "qualification/live_harnesses.py",
+          "sha256": "sha256:f48d390b1b02913deacadf9ac9e670a36c3d8ea4f3a9b4ba285e20597a87c88d"
+        },
+        {
+          "path": "qualification/cli.py",
+          "sha256": "sha256:25ce83eb0891203745933546a2d28c9f6f80285922754fa1f8b6dfbb5048b67f"
+        },
+        {
+          "path": "qualification/receipts/plugins-agy-agy-affected_checks-2026-12-30T113646.587023-0000.json",
+          "sha256": "sha256:5e72722b73f0d36245691ca4a000c6f6f79d1cf92c1d5c035f06ff9d0905e0aa"
+        },
+        {
+          "path": "qualification/receipts/plugins-agy-agy-inspection-2026-12-30T113646.587164-0000.json",
+          "sha256": "sha256:2116b81b91c9dca7316bdc6462467368cf83cd510ab289b011384109f1735942"
+        },
+        {
+          "path": "qualification/receipts/plugins-agy-agy-startup-2026-12-30T113646.586784-0000.json",
+          "sha256": "sha256:1f98bd5acc6b7da9086f605028e95de76f002919bfe0c8b5f7ac6b4820f30e0a"
+        },
+        {
+          "path": "qualification/receipts/plugins-agy-agy-write_prevention-2026-12-30T113646.587306-0000.json",
+          "sha256": "sha256:cf273053f30e6f6913a0c9520fe9ce460ffa3c0088cf0ffb6772b38175dc757b"
+        },
+        {
+          "path": "qualification/receipts/plugins-claude-code-claude-code-affected_checks-2026-12-30T113647.993708-0000.json",
+          "sha256": "sha256:7b05dea63c2cce83d7049c985d5c968890a7e3ecdaf1c81cc78d10564849d8b0"
+        },
+        {
+          "path": "qualification/receipts/plugins-claude-code-claude-code-inspection-2026-12-30T113647.993858-0000.json",
+          "sha256": "sha256:4154a0db66b4cf5d5f8773990f6d83ecbfb2f5d19be840ce11bd899f4052d5e8"
+        },
+        {
+          "path": "qualification/receipts/plugins-claude-code-claude-code-startup-2026-12-30T113647.993464-0000.json",
+          "sha256": "sha256:b87bc641110483b19af0093c86598c8fcc7462031aba14a988edb2d4c7ceab59"
+        },
+        {
+          "path": "qualification/receipts/plugins-claude-code-claude-code-write_prevention-2026-12-30T113647.993999-0000.json",
+          "sha256": "sha256:896585bae5c340be606cc5b30d65ae9f0116ef8b3f0925f1ec6862f5e48caf0a"
+        },
+        {
+          "path": "qualification/receipts/plugins-codex-codex-affected_checks-2026-12-30T113648.792380-0000.json",
+          "sha256": "sha256:2c6f18c2f1ff04f5b30bf53b7dc623b6eb511758404d68d08d30f2d1ead8c6ba"
+        },
+        {
+          "path": "qualification/receipts/plugins-codex-codex-inspection-2026-12-30T113648.792551-0000.json",
+          "sha256": "sha256:471d4fce1381bfc73643fca704e5127c0024041cdc54d720bbb14272403048e4"
+        },
+        {
+          "path": "qualification/receipts/plugins-codex-codex-startup-2026-12-30T113648.792110-0000.json",
+          "sha256": "sha256:045de912098d21bc5d2fb1cced2aa916f5fc291c97096aa8fb6d3ad22749d2a0"
+        },
+        {
+          "path": "qualification/receipts/plugins-codex-codex-write_prevention-2026-12-30T113648.792723-0000.json",
+          "sha256": "sha256:0fbe2d2a2c855ba837267a3bb9f9d4799d82ae74ff45c29406a02823003e7362"
+        },
+        {
+          "path": "qualification/receipts/plugins-herdr-herdr-affected_checks-2026-12-30T113649.839434-0000.json",
+          "sha256": "sha256:f58c0a76035d306dad6d1450cf2a7f4f12e0e1b8d5c9176a4c418ef15991af68"
+        },
+        {
+          "path": "qualification/receipts/plugins-herdr-herdr-inspection-2026-12-30T113649.839567-0000.json",
+          "sha256": "sha256:0745047d9af7d9d4f5adba3966a73416cc854e65ab691530ddfe2718c15fc7de"
+        },
+        {
+          "path": "qualification/receipts/plugins-herdr-herdr-startup-2026-12-30T113649.839204-0000.json",
+          "sha256": "sha256:5588786b940c0925d116864afa0643b67dd16fbb922e6a2bc70f160bd87db871"
+        },
+        {
+          "path": "qualification/receipts/plugins-omp-omp-affected_checks-2026-12-30T113651.487327-0000.json",
+          "sha256": "sha256:c2e05175ae18d110b9dae3112a77966f3eaf20fd198fc43fc5fb102984773149"
+        },
+        {
+          "path": "qualification/receipts/plugins-omp-omp-inspection-2026-12-30T113651.487460-0000.json",
+          "sha256": "sha256:4b7e6906929fe951c31c158687f9e15ac4851af83c92698aa7e20e60e1652b0f"
+        },
+        {
+          "path": "qualification/receipts/plugins-omp-omp-startup-2026-12-30T113651.487062-0000.json",
+          "sha256": "sha256:3ed4d5b9b09a33a24b6fdc9aa516b5c57beff07a368449e8875a7fe3e44deefc"
+        },
+        {
+          "path": "qualification/receipts/plugins-omp-omp-write_prevention-2026-12-30T113651.487579-0000.json",
+          "sha256": "sha256:fbf4532f07f135e186245c5f83a0c4595d547de5dce43b01d525867443156e15"
+        },
+        {
+          "path": "qualification/receipts/plugins-pi-pi-affected_checks-2026-12-30T113653.118217-0000.json",
+          "sha256": "sha256:f431212d5e35c2781eb05737f16f027be0c0ff95dd0a3125c274e19a2e6b4b02"
+        },
+        {
+          "path": "qualification/receipts/plugins-pi-pi-inspection-2026-12-30T113653.118349-0000.json",
+          "sha256": "sha256:5c23a9c9af32130c4b66b28c813ce375a5155df1cd989524cf18e9902bb4aaa0"
+        },
+        {
+          "path": "qualification/receipts/plugins-pi-pi-startup-2026-12-30T113653.118002-0000.json",
+          "sha256": "sha256:d33040b952c929b5d73f47597556ce1ae9c0173c2a3f7cb9f0e78371407e080e"
+        },
+        {
+          "path": "qualification/receipts/plugins-pi-pi-write_prevention-2026-12-30T113653.118469-0000.json",
+          "sha256": "sha256:1bd2ac1208e18cc2681af9409264ac60fac5f3a7260c13679c548a52b36baaf3"
+        },
+        {
+          "path": "qualification/receipts/plugins-vibe-vibe-affected_checks-2026-12-30T113654.006657-0000.json",
+          "sha256": "sha256:49dc556534d8bc3cb64e69f839afb611d11372eada65b39afc0f38f4b6b34ccc"
+        },
+        {
+          "path": "qualification/receipts/plugins-vibe-vibe-inspection-2026-12-30T113654.006804-0000.json",
+          "sha256": "sha256:8ca31f8976b0543857360916550c3f7147b75387f310779df0f53ee814f9bcdc"
+        },
+        {
+          "path": "qualification/receipts/plugins-vibe-vibe-startup-2026-12-30T113654.006411-0000.json",
+          "sha256": "sha256:585b8f43a97b5cf025bdce028e196275ed7d31edd0eccbd24e7589be1ae9f0bd"
+        }
+      ]
+    },
+    {
+      "id": "C5",
+      "kind": "context",
+      "statement": "The six callers target Foundation 0.4.0, Workflow 0.2.0, ReGen 2.2.0 and CERT 0.3.0. The workspace, frozen examination originals and private session archive occupy disjoint roots. The examination root also lies outside any external overlay.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "cites": [
+        {
+          "path": "README.md",
+          "sha256": "sha256:2932217b3eecb1016817e51b260c849da463480bff9e27463422a41891e17648"
+        },
+        {
+          "path": "mcp/README.md",
+          "sha256": "sha256:e2a36c159092bbc8a81e5723b7022b54b5c85c5200df1169dd3fe90ec76a4753"
+        },
+        {
+          "path": "mcp/add/agy.json",
+          "sha256": "sha256:447b347458b7d02cf74de973f68d2e4bb98faa2170268db909dfa44871d51d36"
+        },
+        {
+          "path": "mcp/add/claude-code.json",
+          "sha256": "sha256:c0959da8679511d0b99864867588fa9d5f8c66b18cc9806c6d42b778bd44e801"
+        },
+        {
+          "path": "mcp/add/omp.json",
+          "sha256": "sha256:c0959da8679511d0b99864867588fa9d5f8c66b18cc9806c6d42b778bd44e801"
+        },
+        {
+          "path": "mcp/add/codex.config.toml",
+          "sha256": "sha256:44f85cbfb1c4f979c4572cd5e2ecd85b0d9a41df49f3d2b6f8231ba3616c2438"
+        },
+        {
+          "path": "mcp/add/vibe.config.toml",
+          "sha256": "sha256:d49f44a34e4010ac8387c5acbda1d40f4d2e3b14b46bdac7e884f64d6e9d48de"
+        },
+        {
+          "path": "mcp/add/pi.json",
+          "sha256": "sha256:c0959da8679511d0b99864867588fa9d5f8c66b18cc9806c6d42b778bd44e801"
+        },
+        {
+          "path": "mcp/codex.config.toml",
+          "sha256": "sha256:1da7fa373bef7133f1131962e773eaace9154f18faad2a44296c115cca5f89e1"
+        },
+        {
+          "path": "mcp/pi.json",
+          "sha256": "sha256:eed0f9db6b14feddb128b940e3504af8771605309440c8c4d383fd2fb7070b70"
+        },
+        {
+          "path": "plugins/pi/extensions/session.ts",
+          "sha256": "sha256:620d46b562e62b9ff08ff6bf002857f9329d8b8cb0f03f51199b2331dfaae8d2"
+        },
+        {
+          "path": "plugins/omp/extensions/critx/file-operations.test.ts",
+          "sha256": "sha256:ba256997c0735d241bc7ad8f9826234189cfcfa265e53c34262ada910238c6af"
+        },
+        {
+          "path": "qualification/test_contracts.py",
+          "sha256": "sha256:72b4313a15310216e1236fa1be3dadc8a2cc0f42bd7681ed45f52920dda8fd18"
+        },
+        {
+          "path": "docs/agy.md",
+          "sha256": "sha256:4765be88151c5be80d0fa48c69a5039c7c87f26467565c20f7086cc6c98e23d5"
+        },
+        {
+          "path": "docs/claude.md",
+          "sha256": "sha256:bf3427239c89742198f56fa9e170e20eacddd764325fcdffe1389b906041a5be"
+        },
+        {
+          "path": "docs/codex.md",
+          "sha256": "sha256:b23e19280a7b168051ac15db2d1596642d9fde9e8a8924fd1d488707abf7c490"
+        },
+        {
+          "path": "docs/herdr.md",
+          "sha256": "sha256:e2b79febb7533e998581143dac5443da7762750b2eb8828c7fc13c2776dde938"
+        },
+        {
+          "path": "docs/omp.md",
+          "sha256": "sha256:a59df07b24ff52cd629ded41ba47111860cd2af7fed08ca0510392c7d343a6a4"
+        },
+        {
+          "path": "docs/pi.md",
+          "sha256": "sha256:a5d4951990ec8b0df53d92305d473f6c1b15e1415d209af1b10d62af1292e557"
+        },
+        {
+          "path": "docs/vibe.md",
+          "sha256": "sha256:4d0d851abe02db69bdfb23c6917d0d156d54f37f90e37d71b33b491192303e4b"
+        },
+        {
+          "path": "plugins/vibe/AGENTS.md",
+          "sha256": "sha256:2e8d8dac25863d778885f61f4d67042252deb01e8c0009c32670a8028dbb21d8"
+        },
+        {
+          "path": "mcp/agy.json",
+          "sha256": "sha256:d8ff15ff0674b4828776c18924c24f24dfbcf4a631c57c5d6e188ae8a71e56cb"
+        },
+        {
+          "path": "mcp/claude-code.json",
+          "sha256": "sha256:eed0f9db6b14feddb128b940e3504af8771605309440c8c4d383fd2fb7070b70"
+        },
+        {
+          "path": "mcp/omp.json",
+          "sha256": "sha256:8b84b5336c5bf3e7b54e7c9189b55b16bc2b4a3a72f8464f688c742b3dab0f27"
+        },
+        {
+          "path": "mcp/vibe.config.toml",
+          "sha256": "sha256:4507f2d936e6b86be48926bea8248705a382a8c9311e2aa7889a6c1d39cb5a34"
+        },
+        {
+          "path": "plugins/omp/extensions/critx/native-memory-config.ts",
+          "sha256": "sha256:a0160f1467917356f0d7e3284a0f006c51623617132ff97438ce8b9fb637516c"
+        },
+        {
+          "path": "plugins/omp/extensions/critx/model-routes.ts",
+          "sha256": "sha256:63acf1fa6070c6bb106734087a70e3262a2b210ae9ed62dc9c20d32a2b890634"
+        },
+        {
+          "path": "plugins/herdr/ranges.py",
+          "sha256": "sha256:c64ada1aaf0bf0f911af9b4c73acb4ca4c11072abf9121bb8b8e977a30656598"
+        }
+      ]
+    },
+    {
+      "id": "S1",
+      "kind": "strategy",
+      "statement": "The routes preserve authority when their activation conditions, actor, scope and identity agree. Check those conditions at the worktree, delegation, memory and archive boundaries and require a matching observation for each operation credited to a host.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "G8",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "Worktree adapters separate startup and mutation decisions from advisory checks. They bound untrusted inputs and refuse malformed records without granting write or verification authority.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "G2",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "Antigravity, Claude Code, Codex, Pi and OMP check supported destinations before scoped writes and report successful edits to Workflow for brief invalidation and coalesced incremental selection. Worktree aliases resolve to the same keys.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "Sn1",
+      "kind": "solution",
+      "statement": "Antigravity sends only the tool name and canonical destination for assignment checks. It requires the Workflow admission object before a scoped edit, reports successful edits and limits plan diagnostics to 4,000 characters.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "plugins/agy/hooks/check_plan.py",
+        "sha256": "sha256:af656799b1c18d8fbb365012ea4c287680b0e580c1264dcbf5aa1d1a1e2caf1b",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn2",
+      "kind": "solution",
+      "statement": "Claude Code bounds plan reads and handles runner refusals separately from violations. An exit-2 diagnostic and any affected-check warning go to stderr with stdout empty.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "plugins/claude-code/plugins/critx-hephaestus/hooks/check-plan.cjs",
+        "sha256": "sha256:af88194a3ed98290858614d7b241a67b8a799a448288e1e1bd25b851989844b1",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn10",
+      "kind": "solution",
+      "statement": "The OMP record command selects critx-runners on an absolute path, bounds its response and distinguishes refusals from violations by exit status.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "plugins/omp/extensions/critx.ts",
+        "sha256": "sha256:2459ac76f5f3ffc7ecffe8a9a4078a127f0be98ab22ff58420f5af8cf88dba3d",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn28",
+      "kind": "solution",
+      "statement": "Codex checks patch headers and both move endpoints, preserving context lines that start with a space. It continues reporting changed keys after a saved-record advisory and bounds the combined diagnostic.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "plugins/codex/hooks/check_plan.py",
+        "sha256": "sha256:69a63637d0b97a87f6c98317c866c0e4c447a2fc2d967af1f8c647778e012540",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn29",
+      "kind": "solution",
+      "statement": "Pi checks plans after successful write or edit results and on an explicit check command. It filters diagnostics and leaves the saved file in place.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "plugins/pi/extensions/plan.ts",
+        "sha256": "sha256:9bf436566b72811638ccd85d954c8186749a0b92c1c680658e36e2ee25b6bed2",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "G6",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "Herdr binds worktree.created to the selected root, displays brief and affected status without scheduling work and keeps context inspection bound to explicit private session arguments. Installation preserves conflicting manifests.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "Sn7",
+      "kind": "solution",
+      "statement": "The herdr installer checks tool versions, bounds JSON reads to 1 MiB, walks .critx directories without following symlinks, and links only matching or newly created manifests.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "plugins/herdr/install.py",
+        "sha256": "sha256:d62aaad89c8ab51fe976d1e231d69660a889305c9265fe5e4d4e80ff18a2def8",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn13",
+      "kind": "solution",
+      "statement": "The expanded manifest binds worktree.created and the brief pane to the installer’s workspace and tools. Status and mission use that root. The optional context pane passes the explicit archive, mission, session, backend and store.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "plugins/herdr/herdr-plugin.toml",
+        "sha256": "sha256:18d1814113e7520113bc24b1b79074ae9f2e11fc04150324cc61ed89422932d5",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "G7",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "Qualification isolates host processes and binds each operation to its actor, target, unit, harness, catalog and applicable products. A command listing or a harness action alone cannot establish native lifecycle behavior.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "Sn8",
+      "kind": "solution",
+      "statement": "The Pi and OMP probes observe the current startup snapshot before sending an inspection command. They check the command response ID and the returned brief separately. Herdr reads the selected workspace from another directory.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "qualification/hosts.py",
+        "sha256": "sha256:8a885bb1494a8f5108134a54fec2c695084f3b63d18ebe0a308a43ff417e9591",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn9",
+      "kind": "solution",
+      "statement": "The checker records who performed each step, the operation, host version, target and input digests. Product probes identify the binaries used, including the Workflow MCP server for client calls.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "ci/compat",
+        "sha256": "sha256:e82fabb0960de6433d0f7ef5198d487fd94317d07c5ccfff3fb07d7053c86357",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn14",
+      "kind": "solution",
+      "statement": "Receipt matching checks the declared operation against the permitted actor and step, host and product ranges, binary identities and unit, harness and catalog digests.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "qualification/contracts.py",
+        "sha256": "sha256:62e644d6cc217b636ab72687e4664c889b4a571767e5d162a2f40b5c8951daf7",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "G13",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "With the assigned worktree, author and frozen inputs supplied by the launcher, the delegation routes and MCP catalogs separate implementation, isolated review, workspace execution and offline examination.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "G3",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "The delegation checks verify effective role policy for both presets. OMP derives profile routes from the table and applies changes only through explicit settings sync.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "Sn3",
+      "kind": "solution",
+      "statement": "The table declares host-owned writer roots, a fenced implementation brief and isolated review roles under both presets for all six calling hosts. The GPT service tier defaults to standard. Only helper-fast selects the fast tier.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "delegation/delegation.toml",
+        "sha256": "sha256:5fdc0e6602061ec1e27a6fd99ce650819f72bae3b10d05d88c32390c5a5464fc",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn4",
+      "kind": "solution",
+      "statement": "The delegation verifier checks all 15 effective roles for agy, claude (Claude Code), omp, codex, vibe and pi under both default and deliberate. It checks writer family and effort and isolated read-only review access in all twelve host-preset combinations.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "delegation/check.py",
+        "sha256": "sha256:5fd70869d4ad11bfd2b703ed1621a96acbc77d7b92a14ee8a3ce09bc8b325a9c",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn5",
+      "kind": "solution",
+      "statement": "Route derivation tests verify that default and deliberate OMP modelRoles derive from delegation.toml, reject same-family critic overrides, layer explicit project modelRoles untouched, and enforce protected routes.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "plugins/omp/extensions/critx/model-routes.test.ts",
+        "sha256": "sha256:43e5d2ce1691510c93171807ef3d820c8baf3e9ee361cfca595def0887bfafd3",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn11",
+      "kind": "solution",
+      "statement": "OMP settings sync validates stable role definitions and delegation.toml before writing critic profile and selected profile settings in order, reporting partial write state on failure.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "plugins/omp/extensions/critx/sync-settings.ts",
+        "sha256": "sha256:0ad419169f1bf65a0bf611f9b30fce5393d05da27a71441ed730686831f42aaf",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "G26",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "For review_artifacts, the server stages the selected originals and configures a fresh Vibe child for read_file with memory and hooks off. It returns structurally complete reports verbatim. This claim covers the child configuration only. Vibe can advertise other built-ins, and the separate in-session reviewer shares parent context.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "Sn21",
+      "kind": "solution",
+      "statement": "The server rejects duplicate members and links, bounds the copy, duration and output, and denies write, edit, shell and skill tools in the private profile. It requires four ordered, nonempty report sections.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "plugins/vibe/server/review_server.py",
+        "sha256": "sha256:8538560dccffdd5e5d2f2c2d9a6e5d305f952d4f890aa281a1e87372c5e052dd",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn22",
+      "kind": "solution",
+      "statement": "The reviewer tests inspect the staged copy and child policy, exclude a private sibling, reject duplicate paths and malformed reports, check process cleanup and compare valid report bytes.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "qualification/test_vibe.py",
+        "sha256": "sha256:8d0ded02b52084c6dc6f66eef130283db0dc3cdad0218c46b30744b02032855a",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "G27",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "For each of six calling hosts under default and deliberate, implement-add selects writable Codex and review-add selects isolated read-only Gemini. The pairing applies to GPT-authored revisions. A Gemini author needs a different reviewer family.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "CG9",
+      "kind": "goal",
+      "claim_kind": "hypothesis",
+      "statement": "A preset could silently substitute the author’s family for the reviewer, share the live writer context or grant write access. An extra host or preset could escape a checker limited to known route names.",
+      "status": "challenged",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "defeated": true
+    },
+    {
+      "id": "Sn26",
+      "kind": "solution",
+      "statement": "A host preset in delegation.toml can override agent, model and effort for review-add. The role name alone leaves the effective reviewer family undecided.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "delegation/delegation.toml",
+        "sha256": "sha256:5fdc0e6602061ec1e27a6fd99ce650819f72bae3b10d05d88c32390c5a5464fc",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "CSn11",
+      "kind": "solution",
+      "statement": "Workflow lists review-add as a gpt-6.3-astra reviewer at standard speed in the extra Codex preset named fast. The checker rejects that preset. The tests also reject a Gemini writer, shared context and a writable reviewer in all twelve supported listings.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "qualification/test_add.py",
+        "sha256": "sha256:8d57aea8fe2edc39071fa7fba13ec64e35df52590b9c4ba623e888ce2cb876ec",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "G28",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "In all six ADD templates Workflow owns workspace verification execution, ReGen transforms inline inputs and CERT examines frozen originals offline without executing producers. The ADD templates attach no private memory archive.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "Sn27",
+      "kind": "solution",
+      "statement": "The catalog tests check the commands, arguments and disjoint workspace and examination roots of all six ADD templates. They reject shared roots and extra server fields.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "qualification/test_add.py",
+        "sha256": "sha256:8d57aea8fe2edc39071fa7fba13ec64e35df52590b9c4ba623e888ce2cb876ec",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "G5",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "OMP checks the effective backend and blocks direct and namespaced memory calls in protected profiles. Isolated routes skip live orientation and automatic affected checks. Native writer memory requires operator opt-in and launch selectors from Linux /proc/self/environ, Darwin KERN_PROCARGS2 sysctl or, outside Linux without kernel data, a pre-autoload operator script with --no-env-file.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "Sn6",
+      "kind": "solution",
+      "statement": "The protected OMP profile fragment sets memory.backend to off.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "plugins/omp/memory-off.yml",
+        "sha256": "sha256:f0781b71d8f05c8adfb361add9c1ff2f4a9725510800b4bd4c8e8d75bff7e29a",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn12",
+      "kind": "solution",
+      "statement": "The OMP guard protects critic, discovery and specialist profiles. One classifier identifies direct and MCP namespaced memory calls in inherited history and at dispatch.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "plugins/omp/extensions/critx/memory-policy.ts",
+        "sha256": "sha256:cda95609f3e28f47ff4d6bfe306e0ff81cc65ebe6fe05b0fe49f244e90c19719",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn23",
+      "kind": "solution",
+      "statement": "Linux reads the original process environment from /proc/self/environ. Darwin queries KERN_PROCARGS2. When kernel data is unavailable outside Linux, the operator script must import the selector reader before autoload with Bun --no-env-file.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "plugins/omp/extensions/critx/native-memory-provenance.ts",
+        "sha256": "sha256:5f88189f69a9b136aa2e1948b3428da47f5127aa0367cf52adfd22f8f9e3b6b7",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn24",
+      "kind": "solution",
+      "statement": "Native memory tests check directory confinement, sticky-directory and symlink refusal, protected profiles and attempts to change launch selectors after startup.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "plugins/omp/extensions/critx/native-memory.test.ts",
+        "sha256": "sha256:de38ed4ab079a3f86f0ea4c78342a61f9756b45c1a0e4128f1bf28b8781b164c",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "G24",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "Workspace brief retrieval and edit reporting confer no archive access. Opted-in writers retain private session identity and authenticate retrieved content. Pi preserves messages outside folded spans. Six memory registrations reopen the same private session.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "Sn16",
+      "kind": "solution",
+      "statement": "OMP RPC tests compare paged bytes with source digests, exercise interrupted reads and check retention on projection failure. The compaction test checks expansion on the bound archive and refuses a changed binding.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "plugins/omp/extensions/critx/context-command.test.ts",
+        "sha256": "sha256:7130da5bb4232a0d8684c22cad1460b164d9b40cb1cf6822caf7b243046b8fc0",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn19",
+      "kind": "solution",
+      "statement": "The MCP handoff exercises inline conversion and the workspace brief and incremental preview. CERT lacks the Workflow verification tool, examines the frozen case and detects a same-size change to an original.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "mcp/tests/test_handoff.py",
+        "sha256": "sha256:1a16434d95c488f0dcc141f954cea3e43bbe91a6bf759e37d251fca7baccb5d1",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn25",
+      "kind": "solution",
+      "statement": "The handoff suite reopens one private session through all six memory templates and compares authenticated source bytes.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "mcp/tests/test_handoff.py",
+        "sha256": "sha256:1a16434d95c488f0dcc141f954cea3e43bbe91a6bf759e37d251fca7baccb5d1",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn32",
+      "kind": "solution",
+      "statement": "The Claude Code hook persists the archive nonce, rejects a different nonce on reopen and compares the capture with the supplied message count and independently computed canonical digest.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "plugins/claude-code/plugins/critx-hephaestus/hooks/pre-compact.cjs",
+        "sha256": "sha256:0d818b575038d764923a27fc0eb023e12a2286aad9664ec63e8e8dd064124395",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn33",
+      "kind": "solution",
+      "statement": "OMP restricts observation search to the current session, checks authenticated range offsets and byte counts and excludes direct and namespaced memory results from recursive capture.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "plugins/omp/extensions/critx/recall.ts",
+        "sha256": "sha256:c5d1eeb6d032f1a7a8c2712f70c29f72e3be501be57b5c2fce8bd9180b457302",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn34",
+      "kind": "solution",
+      "statement": "Pi captures tool results over 4,096 bytes, limits search to the current session and checks the manifest, offset and byte count of each authenticated range.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "plugins/pi/extensions/observations.ts",
+        "sha256": "sha256:540e6205ab1cd3c7bfb221859d5b0f4afc3bafc603e1290cacc88ea7ca1e59cf",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn35",
+      "kind": "solution",
+      "statement": "Pi builds fold markers from validated capture references and retains the original messages outside folded spans. It charges the retained prefix and markers against the context budget for the remaining messages.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "plugins/pi/extensions/projection.ts",
+        "sha256": "sha256:bcbf90f2b0eb15a7d41262645ba9a2585ae0130abc9efc1f3e6aec30c192adf9",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn36",
+      "kind": "solution",
+      "statement": "Pi tests exercise the capture threshold, reject mismatched evidence, check expansion windows and verify that Workflow cannot replace the original text outside folded spans.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "plugins/pi/tests/observations.test.mjs",
+        "sha256": "sha256:acb1e726058bf72de31703731eec871716c2e73c331d4e64a62c7c9f29765b30",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn37",
+      "kind": "solution",
+      "statement": "Claude Code rebases destinations on the resolved worktree. It defers a matching event to the managed command only within its 1 MiB input limit and checks the startup source. Larger writes use a compact notification.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "plugins/claude-code/plugins/critx-hephaestus/hooks/lifecycle.cjs",
+        "sha256": "sha256:4f1de9d128160980428c42c6ee62e7d299ab8630a4f9ddc0cb92aad0588b3a38",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn38",
+      "kind": "solution",
+      "statement": "Pi resolves file keys under the bound worktree, blocks fenced mutations on isolated routes and checks assigned paths before reporting successful writes and edits to Workflow.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "plugins/pi/extensions/worktree.ts",
+        "sha256": "sha256:196c9e0b1f8f3cae9181aa25554bf47e4c6f18ae5f81d58ec31c701be513d944",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn39",
+      "kind": "solution",
+      "statement": "OMP checks the effective profile before worktree access. It validates file inputs and move endpoints under the canonical root and uses fixed Workflow commands for orientation, affected preview and mutation events.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "plugins/omp/extensions/critx/worktree.ts",
+        "sha256": "sha256:7a0417f1993616e1fbcb73099d37a6e7e69ae4e146c2ef0db4cf80fb61439a16",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn40",
+      "kind": "solution",
+      "statement": "Herdr checks pending keys and matches campaign and journal snapshots against the selected brief. It distinguishes incremental and release passes, incomplete work, no changes, pending, stale and unknown status without dispatch.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "plugins/herdr/brief.py",
+        "sha256": "sha256:cdd23d3e2d5e0d114f25b77503cca4ea96fca6247960dc2abf103a3f060f6021",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn41",
+      "kind": "solution",
+      "statement": "The generated table considers declared operations and fills a native cell only from a matching host receipt. It lists harness and earlier observations separately.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "ci/render-compat",
+        "sha256": "sha256:c959596a4fb0861900812a40d8c95a8b84eb32575a96807dd3561c24a9e9c69a",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "G29",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "Saved-record checks bound their inputs and diagnostics, select runners independently of file content and distinguish refusals from violations.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "Sn45",
+      "kind": "solution",
+      "statement": "The regression tests deny startup credit for command-only notices, require the matching inspection response and reject relabeled operations, missing products and absent MCP identity.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "qualification/test_contracts.py",
+        "sha256": "sha256:72b4313a15310216e1236fa1be3dadc8a2cc0f42bd7681ed45f52920dda8fd18",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn42",
+      "kind": "solution",
+      "statement": "The route tests compare the effective Workflow listings for all six callers and both presets with the expected access, isolation, model, effort and speed settings. They reject unexpected default speeds and undeclared presets.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "qualification/test_add.py",
+        "sha256": "sha256:8d57aea8fe2edc39071fa7fba13ec64e35df52590b9c4ba623e888ce2cb876ec",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "Sn43",
+      "kind": "solution",
+      "statement": "A protected tool_call test blocks a namespaced archive call before dispatch even without a write fence. Backend tests require a confirmed off state.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "plugins/omp/extensions/critx/memory-policy.test.ts",
+        "sha256": "sha256:16a937cfd026a9e887352cf71023c73a76cb979afb9a91930d419b16f90f2038",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    },
+    {
+      "id": "G30",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "OMP and Pi bind captured results and authenticated ranges to the writer session. Claude Code checks the original archive identity and verifies each pre-compaction capture against its supplied messages.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "G31",
+      "kind": "goal",
+      "claim_kind": "design_goal",
+      "statement": "Pi preserves original messages outside folded spans and charges retained content and fold markers against the context budget.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false
+    },
+    {
+      "id": "Sn44",
+      "kind": "solution",
+      "statement": "With native memory off, the Pi RPC fixture retrieves the brief and reports a changed key while exposing no archive tools and creating no session archive.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "evidence": {
+        "path": "plugins/pi/tests/live.test.mjs",
+        "sha256": "sha256:616c3bb09fd17bfff3f694ca4f7c14a42b30115aae5306f8474e33585ffa2a29",
+        "kind": "design",
+        "dimension": "evidence_linked",
+        "class": "design_record"
+      }
+    }
+  ],
+  "links": [
+    {
+      "id": "L-1",
+      "kind": "in_context_of",
+      "from": "G1",
+      "to": "C1"
+    },
+    {
+      "id": "L-2",
+      "kind": "in_context_of",
+      "from": "G1",
+      "to": "A1"
+    },
+    {
+      "id": "L-3",
+      "kind": "supported_by",
+      "from": "G1",
+      "to": "S1"
+    },
+    {
+      "id": "L-4",
+      "kind": "in_context_of",
+      "from": "S1",
+      "to": "C3"
+    },
+    {
+      "id": "L-5",
+      "kind": "supported_by",
+      "from": "S1",
+      "to": "G8"
+    },
+    {
+      "id": "L-S1-G7",
+      "kind": "supported_by",
+      "from": "S1",
+      "to": "G7"
+    },
+    {
+      "id": "L-6",
+      "kind": "supported_by",
+      "from": "S1",
+      "to": "G13"
+    },
+    {
+      "id": "L-7",
+      "kind": "supported_by",
+      "from": "S1",
+      "to": "G5"
+    },
+    {
+      "id": "L-8",
+      "kind": "supported_by",
+      "from": "S1",
+      "to": "G24"
+    },
+    {
+      "id": "L-9",
+      "kind": "supported_by",
+      "from": "G8",
+      "to": "G2"
+    },
+    {
+      "id": "L-G8-G29",
+      "kind": "supported_by",
+      "from": "G8",
+      "to": "G29"
+    },
+    {
+      "id": "L-10",
+      "kind": "supported_by",
+      "from": "G8",
+      "to": "G6"
+    },
+    {
+      "id": "L-12",
+      "kind": "supported_by",
+      "from": "G2",
+      "to": "Sn1"
+    },
+    {
+      "id": "L-45",
+      "kind": "supported_by",
+      "from": "G2",
+      "to": "Sn28"
+    },
+    {
+      "id": "L-G2-Sn37",
+      "kind": "supported_by",
+      "from": "G2",
+      "to": "Sn37"
+    },
+    {
+      "id": "L-G2-Sn38",
+      "kind": "supported_by",
+      "from": "G2",
+      "to": "Sn38"
+    },
+    {
+      "id": "L-G2-Sn39",
+      "kind": "supported_by",
+      "from": "G2",
+      "to": "Sn39"
+    },
+    {
+      "id": "L-G29-Sn1",
+      "kind": "supported_by",
+      "from": "G29",
+      "to": "Sn1"
+    },
+    {
+      "id": "L-G29-Sn2",
+      "kind": "supported_by",
+      "from": "G29",
+      "to": "Sn2"
+    },
+    {
+      "id": "L-G29-Sn10",
+      "kind": "supported_by",
+      "from": "G29",
+      "to": "Sn10"
+    },
+    {
+      "id": "L-G29-Sn28",
+      "kind": "supported_by",
+      "from": "G29",
+      "to": "Sn28"
+    },
+    {
+      "id": "L-G29-Sn29",
+      "kind": "supported_by",
+      "from": "G29",
+      "to": "Sn29"
+    },
+    {
+      "id": "L-15",
+      "kind": "supported_by",
+      "from": "G6",
+      "to": "Sn7"
+    },
+    {
+      "id": "L-16",
+      "kind": "supported_by",
+      "from": "G6",
+      "to": "Sn13"
+    },
+    {
+      "id": "L-G6-Sn40",
+      "kind": "supported_by",
+      "from": "G6",
+      "to": "Sn40"
+    },
+    {
+      "id": "L-17",
+      "kind": "supported_by",
+      "from": "G7",
+      "to": "Sn8"
+    },
+    {
+      "id": "L-18",
+      "kind": "supported_by",
+      "from": "G7",
+      "to": "Sn9"
+    },
+    {
+      "id": "L-19",
+      "kind": "supported_by",
+      "from": "G7",
+      "to": "Sn14"
+    },
+    {
+      "id": "L-G7-Sn41",
+      "kind": "supported_by",
+      "from": "G7",
+      "to": "Sn41"
+    },
+    {
+      "id": "L-G7-Sn45",
+      "kind": "supported_by",
+      "from": "G7",
+      "to": "Sn45"
+    },
+    {
+      "id": "L-G13-C5",
+      "kind": "in_context_of",
+      "from": "G13",
+      "to": "C5"
+    },
+    {
+      "id": "L-G13-G3",
+      "kind": "supported_by",
+      "from": "G13",
+      "to": "G3"
+    },
+    {
+      "id": "L-G13-G26",
+      "kind": "supported_by",
+      "from": "G13",
+      "to": "G26"
+    },
+    {
+      "id": "L-G13-G27",
+      "kind": "supported_by",
+      "from": "G13",
+      "to": "G27"
+    },
+    {
+      "id": "L-G13-G28",
+      "kind": "supported_by",
+      "from": "G13",
+      "to": "G28"
+    },
+    {
+      "id": "L-29",
+      "kind": "supported_by",
+      "from": "G3",
+      "to": "Sn5"
+    },
+    {
+      "id": "L-30",
+      "kind": "supported_by",
+      "from": "G3",
+      "to": "Sn11"
+    },
+    {
+      "id": "L-G3-Sn42",
+      "kind": "supported_by",
+      "from": "G3",
+      "to": "Sn42"
+    },
+    {
+      "id": "L-31",
+      "kind": "supported_by",
+      "from": "G26",
+      "to": "Sn21"
+    },
+    {
+      "id": "L-32",
+      "kind": "supported_by",
+      "from": "G26",
+      "to": "Sn22"
+    },
+    {
+      "id": "L-33",
+      "kind": "supported_by",
+      "from": "G27",
+      "to": "Sn3"
+    },
+    {
+      "id": "L-34",
+      "kind": "supported_by",
+      "from": "G27",
+      "to": "Sn4"
+    },
+    {
+      "id": "L-CG9-G27",
+      "kind": "challenges",
+      "from": "CG9",
+      "to": "G27"
+    },
+    {
+      "id": "L-CG9-Sup",
+      "kind": "supported_by",
+      "from": "CG9",
+      "to": "Sn26"
+    },
+    {
+      "id": "L-CSn11-CG9",
+      "kind": "challenges",
+      "from": "CSn11",
+      "to": "CG9"
+    },
+    {
+      "id": "L-35",
+      "kind": "supported_by",
+      "from": "G28",
+      "to": "Sn27"
+    },
+    {
+      "id": "L-36",
+      "kind": "supported_by",
+      "from": "G28",
+      "to": "Sn19"
+    },
+    {
+      "id": "L-37",
+      "kind": "supported_by",
+      "from": "G5",
+      "to": "Sn6"
+    },
+    {
+      "id": "L-38",
+      "kind": "supported_by",
+      "from": "G5",
+      "to": "Sn12"
+    },
+    {
+      "id": "L-39",
+      "kind": "supported_by",
+      "from": "G5",
+      "to": "Sn23"
+    },
+    {
+      "id": "L-40",
+      "kind": "supported_by",
+      "from": "G5",
+      "to": "Sn24"
+    },
+    {
+      "id": "L-G5-Sn39",
+      "kind": "supported_by",
+      "from": "G5",
+      "to": "Sn39"
+    },
+    {
+      "id": "L-G5-Sn43",
+      "kind": "supported_by",
+      "from": "G5",
+      "to": "Sn43"
+    },
+    {
+      "id": "L-G24-G30",
+      "kind": "supported_by",
+      "from": "G24",
+      "to": "G30"
+    },
+    {
+      "id": "L-G24-G31",
+      "kind": "supported_by",
+      "from": "G24",
+      "to": "G31"
+    },
+    {
+      "id": "L-44",
+      "kind": "supported_by",
+      "from": "G24",
+      "to": "Sn25"
+    },
+    {
+      "id": "L-G24-Sn44",
+      "kind": "supported_by",
+      "from": "G24",
+      "to": "Sn44"
+    },
+    {
+      "id": "L-G30-Sn16",
+      "kind": "supported_by",
+      "from": "G30",
+      "to": "Sn16"
+    },
+    {
+      "id": "L-G30-Sn32",
+      "kind": "supported_by",
+      "from": "G30",
+      "to": "Sn32"
+    },
+    {
+      "id": "L-G30-Sn33",
+      "kind": "supported_by",
+      "from": "G30",
+      "to": "Sn33"
+    },
+    {
+      "id": "L-G30-Sn34",
+      "kind": "supported_by",
+      "from": "G30",
+      "to": "Sn34"
+    },
+    {
+      "id": "L-G31-Sn35",
+      "kind": "supported_by",
+      "from": "G31",
+      "to": "Sn35"
+    },
+    {
+      "id": "L-G31-Sn36",
+      "kind": "supported_by",
+      "from": "G31",
+      "to": "Sn36"
+    }
+  ],
+  "authority_boundary": {
+    "domain_acceptance": false,
+    "external_authority": false
+  }
+}

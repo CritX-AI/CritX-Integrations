@@ -1,0 +1,9 @@
+[[mcp_servers]]
+name = "critx-lcm"
+transport = "stdio"
+command = "/absolute/bin/critx-workflow-mcp"
+args = [
+  "--root", "/absolute/workspace",
+  "--memory", "--native", "--root", "/absolute/private/atlas/sprint1",
+  "--mission", "atlas", "--session", "sprint1", "--backend", "file", "--store", "notes",
+]

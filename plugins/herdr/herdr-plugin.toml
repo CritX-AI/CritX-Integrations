@@ -1,0 +1,90 @@
+id = "critx.suite"
+name = "CritX suite"
+version = "{{version}}"
+min_herdr_version = "0.9.0"
+description = "CritX Workflow, CERT and ReGen in this workspace: status, previews, review and release panes"
+platforms = ["linux", "macos", "windows"]
+
+[[panes]]
+id = "status"
+title = "CritX status"
+placement = "popup"
+width = "80%"
+height = "80%"
+command = ["{{critx-workflow}}", "host", "status", "--root", "{{root}}", "--wait"]
+
+[[actions]]
+id = "status"
+title = "CritX status"
+contexts = ["workspace"]
+command = ["herdr", "plugin", "pane", "open", "--plugin", "critx.suite", "--entrypoint", "status"]
+
+[[panes]]
+id = "processes"
+title = "CritX processes"
+placement = "split"
+command = ["{{critx-workflow}}", "host", "processes", "--watch", "--dock", "--root", "{{root}}"]
+
+[[actions]]
+id = "processes"
+title = "CritX processes"
+contexts = ["workspace"]
+command = ["{{critx-workflow}}", "host", "processes", "open-pane", "--root", "{{root}}"]
+
+[[panes]]
+id = "docs-workflow"
+title = "Workflow manual preview"
+placement = "tab"
+command = ["{{critx-workflow}}", "host", "run", "docs", "workflow", "--root", "{{root}}"]
+
+[[panes]]
+id = "docs-cert"
+title = "CERT manual preview"
+placement = "tab"
+command = ["{{critx-workflow}}", "host", "run", "docs", "cert", "--root", "{{root}}"]
+
+[[panes]]
+id = "docs-regen"
+title = "ReGen guide preview"
+placement = "tab"
+command = ["{{critx-workflow}}", "host", "run", "docs", "regen", "--root", "{{root}}"]
+
+[[panes]]
+id = "review"
+title = "Review packet"
+placement = "split"
+command = ["{{critx-workflow}}", "host", "run", "review", "--root", "{{root}}"]
+
+[[panes]]
+id = "explorer"
+title = "Explorer"
+placement = "split"
+command = ["{{critx-workflow}}", "host", "run", "serve", ".critx", "--root", "{{root}}"]
+
+[[panes]]
+id = "release"
+title = "Release state"
+placement = "tab"
+command = ["{{critx-workflow}}", "host", "run", "release", "inspect", "--root", "{{root}}"]
+
+[[events]]
+on = "worktree.created"
+command = ["{{python}}", "-I", "-B", "{{brief-script}}", "{{critx-workflow}}", "{{root}}", "created"]
+
+[[panes]]
+id = "brief"
+title = "Repository brief and affected checks"
+placement = "split"
+command = ["{{python}}", "-I", "-B", "{{brief-script}}", "{{critx-workflow}}", "{{root}}", "brief"]
+
+[[panes]]
+id = "mission"
+title = "Mission work and results"
+placement = "tab"
+command = ["{{critx-workflow}}", "dash", "--root", "{{root}}"]
+
+[[panes]]
+id = "context"
+title = "Workflow capture references"
+placement = "split"
+command = ["{{critx-workflow}}", "context", "status", "--native", "--root", "{{context-root}}", "--mission", "{{mission}}", "--session", "{{context-session}}", "--backend", "{{backend}}", "--store", "{{store}}"]

@@ -1,0 +1,2 @@
+{% import "templates/vscodium-dark.json.tera" as editor -%}
+{{ editor::theme(mode="light", c=page.light) }}

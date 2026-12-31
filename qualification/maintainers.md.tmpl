@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><title>Integration maintainers</title></head><body><pre># Integration maintainers
+
+Generated from each plugin's `compat.json` by `ci/render-compat`. For changes, see [Contributing](CONTRIBUTING.md#maintaining-an-integration).
+
+| Integration | Maintainer | Public contact | Scope | GitHub account |
+| --- | --- | --- | --- | --- |
+{% for row in rows %}| [{{ row.unit }}]({{ row.unit }}/compat.json) | {{ row.name }} | {{ row.contact }} | {{ row.scope }} | {{ row.github }} |
+{% endfor %}</pre></body></html>

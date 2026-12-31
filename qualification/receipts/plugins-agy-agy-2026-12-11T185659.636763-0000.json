@@ -1,0 +1,49 @@
+{
+  "unit": "plugins/agy",
+  "version": "0.2.0",
+  "declaration_sha256": "34265763be3bf6d3b5c063c19d094ba46ef4a4702a3015beec27cedcc87acf59",
+  "host": "agy",
+  "host_version": "1.5.27",
+  "needed": {
+    "lower": "1.5.0",
+    "lower_inclusive": true,
+    "upper": "2.0.0",
+    "upper_inclusive": false
+  },
+  "platform": "linux-x86_64-native",
+  "products": {
+    "critx-runners": {
+      "version": "0.2.0",
+      "sha256": "cdeeefa5add4cefb10d063f747dba04d53b2fb1b1e2db61133f766208f2a2bb3"
+    },
+    "python3": {
+      "version": "3.14.10",
+      "sha256": "d10625805fb092159dbce91d85befc8e79853f14dbc83b299aa6bf6d804dd55b"
+    }
+  },
+  "disabled": [],
+  "performed_by": {
+    "version probe": "host",
+    "stage plugin": "harness",
+    "session": "not_observed",
+    "PostToolUse": "harness",
+    "refusal display": "not_observed",
+    "list plugins": "host",
+    "validate plugin": "host",
+    "install plugin": "host",
+    "list enabled plugin": "host",
+    "check installed hook registration": "harness",
+    "stage fixture edit_file event": "harness",
+    "observe binding refusal from hook": "harness"
+  },
+  "os_release": "7.3.8-1-cachyos",
+  "unit_sha256": "f7b6f6b52b77261093449dbcbf8b08f39a7a49da687ec308ee65484c7b2433a7",
+  "result": "observed_with_harness",
+  "detail": "Antigravity validated, installed and listed the plugin as enabled; the harness checked the installed PostToolUse registration, invoked its command directly with a fixture edit_file event, and observed the binding refusal returned by the hook via critx-runners",
+  "cases": [
+    "agy-plan-binding"
+  ],
+  "operation": "PostToolUse",
+  "observed_at": "2026-12-11T18:56:59.636763+00:00",
+  "catalog_checked": true
+}

@@ -1,0 +1,85 @@
+{
+  "format": "regen.diagram/1",
+  "id": "cross-family-delegation",
+  "title": "Cross-family review for assurance-driven design",
+  "description": "Reviewer selection by author and offline examination of the resulting bundle.",
+  "root": "cross-family-delegation",
+  "views": [
+    {
+      "id": "cross-family-delegation",
+      "title": "Cross-family review for assurance-driven design",
+      "description": "The host selects the worker. The author of the revision determines the reviewer. Each isolated reviewer reads only a frozen brief and bound originals, with memory off. Workflow bundles the reviewed delivery for offline examination.",
+      "size": "fit",
+      "layout": {"kind": "architecture", "direction": "down"},
+      "nodes": [
+        {
+          "id": "host",
+          "label": "Calling harness (--host)",
+          "technical": "agy, claude, codex,\nomp, pi, vibe",
+          "data": {"kind": "component", "role": "input"}
+        },
+        {
+          "id": "writer",
+          "label": "implement-add\nFenced linked worktree",
+          "technical": "Codex gpt-6.3-astra max\nspeed = fast|standard|ultrafast",
+          "data": {"kind": "component", "role": "backend"}
+        },
+        {
+          "id": "gemini",
+          "label": "Gemini draft",
+          "technical": "agy or implement-writing",
+          "data": {"kind": "component", "role": "backend"}
+        },
+        {
+          "id": "isolation",
+          "label": "Select one isolated reviewer",
+          "technical": "Read only, memory off\nFrozen brief and\nbound originals only",
+          "data": {"kind": "component", "role": "boundary"}
+        },
+        {
+          "id": "neon",
+          "label": "review-add",
+          "technical": "Gemini Neon xhigh",
+          "data": {"kind": "component", "role": "external"}
+        },
+        {
+          "id": "astra",
+          "label": "review-gpt",
+          "technical": "Astra",
+          "data": {"kind": "component", "role": "external"}
+        },
+        {
+          "id": "mistral",
+          "label": "review-mistral",
+          "technical": "Mistral 5 Flash",
+          "data": {"kind": "component", "role": "external"}
+        },
+        {
+          "id": "bundle",
+          "label": "critx-workflow add bundle",
+          "technical": "critx.add-bundle/2",
+          "data": {"kind": "component", "role": "store"}
+        },
+        {
+          "id": "exam",
+          "label": "Offline examination",
+          "technical": "critx-cert verify",
+          "data": {"kind": "component", "role": "boundary"}
+        }
+      ],
+      "edges": [
+        {"id": "host-writer", "from": "host", "to": "writer"},
+        {"id": "host-gemini", "from": "host", "to": "gemini"},
+        {"id": "writer-isolation", "from": "writer", "to": "isolation"},
+        {"id": "gemini-isolation", "from": "gemini", "to": "isolation"},
+        {"id": "isolation-neon", "from": "isolation", "to": "neon", "label": "GPT author"},
+        {"id": "isolation-astra", "from": "isolation", "to": "astra", "label": "Gemini author"},
+        {"id": "isolation-mistral", "from": "isolation", "to": "mistral", "label": "Gemini author"},
+        {"id": "neon-bundle", "from": "neon", "to": "bundle"},
+        {"id": "astra-bundle", "from": "astra", "to": "bundle"},
+        {"id": "mistral-bundle", "from": "mistral", "to": "bundle"},
+        {"id": "bundle-exam", "from": "bundle", "to": "exam"}
+      ]
+    }
+  ]
+}

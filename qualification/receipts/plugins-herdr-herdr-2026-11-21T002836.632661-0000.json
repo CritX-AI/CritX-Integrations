@@ -1,0 +1,31 @@
+{
+  "unit": "plugins/herdr",
+  "version": "0.2.0",
+  "declaration_sha256": "5d6b478f05f3accceec61556c8ed2b8077fa0e9fa9601b2c4fb0845f4ce5eafe",
+  "host": "herdr",
+  "host_version": "0.9.5",
+  "needed": {
+    "lower": "0.9.0",
+    "lower_inclusive": true,
+    "upper": "0.10.0",
+    "upper_inclusive": false
+  },
+  "platform": "linux-x86_64-native",
+  "products": {
+    "critx-workflow": {
+      "version": "0.2.0",
+      "sha256": "4cba3221de68197caf8c8b45a5c352b325e3d225b6a8a6c060bde91179eef32f"
+    }
+  },
+  "disabled": [],
+  "os_release": "7.3.4-1-cachyos",
+  "unit_sha256": "09ffb854e1e051168866996e997642d951d5403a39ea2cd32fd1c727e4cdc4df",
+  "result": "passed",
+  "detail": "harness ran installer; herdr opened the linked status pane, displayed CritX suite and refused the unavailable docs pane",
+  "cases": [
+    "herdr-status"
+  ],
+  "operation": "status-pane",
+  "observed_at": "2026-11-21T00:28:36.632661+00:00",
+  "catalog_checked": true
+}

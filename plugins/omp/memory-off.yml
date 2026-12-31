@@ -1,0 +1,3 @@
+# Explicitly disable memory before loading or resuming a protected session.
+memory:
+  backend: off

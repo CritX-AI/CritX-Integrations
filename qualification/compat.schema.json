@@ -1,0 +1,523 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "description": "Host compatibility for a unit in this MIT-only repository. An integration under other terms belongs in a repository of its own.",
+  "required": [
+    "format",
+    "id",
+    "kind",
+    "version",
+    "maintainers",
+    "hosts",
+    "required",
+    "optional",
+    "cases"
+  ],
+  "properties": {
+    "format": {
+      "const": "critx.integration-compat/1"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "const": "plugin"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "maintainers": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "contact", "scope"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "$ref": "#/$defs/line" },
+          "contact": {
+            "$ref": "#/$defs/line",
+            "description": "Contact chosen by the maintainer for publication."
+          },
+          "github": {
+            "$ref": "#/$defs/line",
+            "maxLength": 39,
+            "description": "GitHub account shown in the maintainers overview; not a person or rights holder.",
+            "pattern": "^[A-Za-z0-9]+(?:[-_][A-Za-z0-9]+)*$"
+          },
+          "scope": {
+            "description": "The whole unit, or a list of paths or short descriptions of the parts maintained.",
+            "oneOf": [
+              { "const": "whole" },
+              { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/line" } }
+            ]
+          }
+        }
+      }
+    },
+    "hosts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "range",
+          "api",
+          "operations"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "range": {
+            "$ref": "#/$defs/range"
+          },
+          "api": {
+            "type": "string",
+            "minLength": 1
+          },
+          "operations": {
+            "type": "array",
+            "uniqueItems": true,
+            "minItems": 1,
+            "items": { "enum": ["startup", "affected_checks", "inspection", "write_prevention"] }
+          },
+          "platform_reason": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "platforms": {
+            "description": "Only for a unit with a real platform restriction; not a list of test targets.",
+            "type": "array",
+            "items": {
+              "enum": [
+                "linux-x86_64-native",
+                "macos-arm64-native",
+                "windows-x86_64-native",
+                "windows-arm64-native",
+                "linux-x86_64-wsl2"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "runtime": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "dependentRequired": {
+          "platforms": ["platform_reason"],
+          "platform_reason": ["platforms"]
+        },
+        "additionalProperties": false
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "required": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/required"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "optional": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/optional"
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "line": {
+      "type": "string",
+      "pattern": "\\S",
+      "not": { "pattern": "[\\r\\n]" }
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "range": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "exact"
+          ],
+          "properties": {
+            "exact": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "required": [
+            "lower",
+            "lower_inclusive",
+            "upper",
+            "upper_inclusive"
+          ],
+          "properties": {
+            "lower": {
+              "type": "string",
+              "minLength": 1
+            },
+            "lower_inclusive": {
+              "type": "boolean"
+            },
+            "upper": {
+              "type": "string",
+              "minLength": 1
+            },
+            "upper_inclusive": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "fields": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "cli": {
+      "type": "object",
+      "required": [
+        "argv",
+        "exit_codes",
+        "output"
+      ],
+      "properties": {
+        "argv": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "exit_codes": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "output": {
+          "$ref": "#/$defs/fields"
+        }
+      },
+      "additionalProperties": false
+    },
+    "record": {
+      "type": "object",
+      "required": [
+        "format",
+        "fields"
+      ],
+      "properties": {
+        "format": {
+          "$ref": "#/$defs/text"
+        },
+        "fields": {
+          "$ref": "#/$defs/fields"
+        }
+      },
+      "additionalProperties": false
+    },
+    "mcp": {
+      "type": "object",
+      "required": [
+        "tool",
+        "request",
+        "result"
+      ],
+      "properties": {
+        "tool": {
+          "$ref": "#/$defs/text"
+        },
+        "request": {
+          "$ref": "#/$defs/fields"
+        },
+        "result": {
+          "$ref": "#/$defs/fields"
+        }
+      },
+      "additionalProperties": false
+    },
+    "required": {
+      "type": "object",
+      "required": [
+        "product",
+        "range",
+        "kind",
+        "surface"
+      ],
+      "properties": {
+        "product": {
+          "enum": [
+            "critx-workflow",
+            "critx-runners",
+            "regen"
+          ]
+        },
+        "range": {
+          "$ref": "#/$defs/range"
+        },
+        "kind": {
+          "enum": [
+            "cli",
+            "mcp",
+            "record"
+          ]
+        },
+        "surface": {
+          "type": "object"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "cli"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "surface": {
+                "$ref": "#/$defs/cli"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "mcp"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "surface": {
+                "$ref": "#/$defs/mcp"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "record"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "surface": {
+                "$ref": "#/$defs/record"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "optional": {
+      "type": "object",
+      "required": [
+        "product",
+        "range",
+        "kind",
+        "surface",
+        "feature"
+      ],
+      "properties": {
+        "product": {
+          "enum": [
+            "critx-workflow",
+            "critx-runners",
+            "regen"
+          ]
+        },
+        "range": {
+          "$ref": "#/$defs/range"
+        },
+        "kind": {
+          "enum": [
+            "cli",
+            "mcp",
+            "record"
+          ]
+        },
+        "surface": {
+          "type": "object"
+        },
+        "feature": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "cli"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "surface": {
+                "$ref": "#/$defs/cli"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "mcp"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "surface": {
+                "$ref": "#/$defs/mcp"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "record"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "surface": {
+                "$ref": "#/$defs/record"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "receipt": {
+      "type": "object",
+      "if": { "properties": { "operation": { "enum": ["startup", "affected_checks", "inspection", "write_prevention"] } } },
+      "then": { "required": ["actor", "target", "performed_by", "harness_sha256", "catalog_sha256"] },
+      "description": "Compatibility observation receipt emitted by ci/compat. Older committed receipts may omit performed_by, harness_sha256, and catalog_sha256.",
+      "required": [
+        "unit",
+        "version",
+        "declaration_sha256",
+        "host",
+        "host_version",
+        "needed",
+        "platform",
+        "products",
+        "disabled",
+        "os_release",
+        "unit_sha256",
+        "result",
+        "detail",
+        "cases",
+        "operation",
+        "observed_at",
+        "catalog_checked"
+      ],
+      "properties": {
+        "unit": { "$ref": "#/$defs/text" },
+        "version": { "$ref": "#/$defs/text" },
+        "declaration_sha256": { "$ref": "#/$defs/sha256" },
+        "host": { "$ref": "#/$defs/text" },
+        "host_version": { "type": ["string", "null"] },
+        "needed": { "$ref": "#/$defs/range" },
+        "platform": { "$ref": "#/$defs/text" },
+        "products": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["version", "sha256"],
+            "properties": {
+              "version": { "$ref": "#/$defs/text" },
+              "sha256": { "$ref": "#/$defs/sha256" }
+            },
+            "additionalProperties": false
+          }
+        },
+        "disabled": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/text" }
+        },
+        "performed_by": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/text" }
+        },
+        "os_release": { "type": "string" },
+        "unit_sha256": { "$ref": "#/$defs/sha256" },
+        "harness_sha256": { "$ref": "#/$defs/sha256" },
+        "catalog_sha256": {
+          "oneOf": [
+            { "$ref": "#/$defs/sha256" },
+            { "type": "null" }
+          ]
+        },
+        "result": {
+          "enum": ["passed", "observed_with_harness", "not_run", "failed"]
+        },
+        "detail": { "type": "string" },
+        "cases": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/text" }
+        },
+        "operation": { "$ref": "#/$defs/text" },
+        "actor": { "enum": ["host", "harness", "not_observed"] },
+        "target": { "$ref": "#/$defs/text" },
+        "observed_at": { "$ref": "#/$defs/text" },
+        "catalog_checked": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "critx-plan-check",
+  "version": "0.2.0",
+  "description": "Check edited CritX plans with the installed runner during assurance-driven design. The hook leaves dispatch and review to Workflow.",
+  "author": {
+    "name": "Jan Toennemann",
+    "email": "jt@critx.ai"
+  },
+  "homepage": "https://github.com/CritX-AI/CritX-Workflow",
+  "repository": "https://github.com/CritX-AI/CritX-Integrations",
+  "license": "MIT"
+}

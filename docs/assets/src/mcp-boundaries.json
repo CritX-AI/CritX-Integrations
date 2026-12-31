@@ -1,0 +1,68 @@
+{
+  "format": "regen.diagram/1",
+  "id": "mcp-boundaries",
+  "title": "Access through the ADD catalogs",
+  "description": "Directory access and responsibilities of the three stdio servers.",
+  "root": "mcp-boundaries",
+  "views": [
+    {
+      "id": "mcp-boundaries",
+      "title": "Access through the ADD catalogs",
+      "description": "Three stdio servers keep inline transformations, workspace operations and offline examination separate. The frozen examination directory lies outside both the workspace and its optional overlay. The catalogs omit --memory.",
+      "size": "fit",
+      "layout": {"kind": "architecture", "direction": "down"},
+      "nodes": [
+        {
+          "id": "catalog",
+          "label": "ADD catalogs over stdio",
+          "technical": "mcp/add/*\nNo --memory",
+          "data": {"kind": "component", "role": "input"}
+        },
+        {
+          "id": "regen",
+          "label": "Stateless ReGen",
+          "technical": "regen mcp",
+          "data": {"kind": "component", "role": "backend"}
+        },
+        {
+          "id": "workflow",
+          "label": "Workflow",
+          "technical": "critx-workflow-mcp\n--root /abs/workspace\n[--overlay /abs/overlay]",
+          "data": {"kind": "component", "role": "backend"}
+        },
+        {
+          "id": "cert",
+          "label": "Offline CERT",
+          "technical": "critx-cert-mcp\n--root /abs/examination",
+          "data": {"kind": "component", "role": "backend"}
+        },
+        {
+          "id": "source",
+          "label": "Inline inputs",
+          "technical": "Convert documents\nReview deployments",
+          "data": {"kind": "component", "role": "input"}
+        },
+        {
+          "id": "graph",
+          "label": "Observed graph and overlay",
+          "technical": "critx.repo-graph/2\nPropose GSN changes\nRun incremental checks",
+          "data": {"kind": "component", "role": "store"}
+        },
+        {
+          "id": "frozen",
+          "label": "Separate frozen directory",
+          "technical": "critx.add-bundle/2\ncritx.verification-recipe/1",
+          "data": {"kind": "component", "role": "boundary"}
+        }
+      ],
+      "edges": [
+        {"id": "catalog-regen", "from": "catalog", "to": "regen"},
+        {"id": "catalog-workflow", "from": "catalog", "to": "workflow"},
+        {"id": "catalog-cert", "from": "catalog", "to": "cert"},
+        {"id": "regen-source", "from": "regen", "to": "source", "label": "No workspace"},
+        {"id": "workflow-graph", "from": "workflow", "to": "graph", "label": "Workspace"},
+        {"id": "cert-frozen", "from": "cert", "to": "frozen", "label": "No producers"}
+      ]
+    }
+  ]
+}

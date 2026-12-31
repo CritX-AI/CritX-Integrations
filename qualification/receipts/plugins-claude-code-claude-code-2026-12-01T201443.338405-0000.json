@@ -1,0 +1,31 @@
+{
+  "unit": "plugins/claude-code",
+  "version": "0.2.0",
+  "declaration_sha256": "01b3f4e8f4951aea38cd75794817aa134a8c5d0a9f0e941e6682b8a57d1a37c9",
+  "host": "claude-code",
+  "host_version": "2.1.332",
+  "needed": {
+    "lower": "2.1.304",
+    "lower_inclusive": true,
+    "upper": "2.2.0",
+    "upper_inclusive": false
+  },
+  "platform": "linux-x86_64-native",
+  "products": {
+    "critx-runners": {
+      "version": "0.2.0",
+      "sha256": "45fe9ed7e5b5114fa4bb77c8e6f1601a9ce5747fd25ef040b1549be2bc96d6fa"
+    }
+  },
+  "disabled": [],
+  "os_release": "7.3.6-3-cachyos",
+  "unit_sha256": "9c76ee71dece5d737a003aa6ddc246955f20a36105a30cfd41aaffeba1fc2f86",
+  "result": "passed",
+  "detail": "Claude Code validated and added the marketplace, installed the plugin, and listed it as enabled; the harness checked the installed PostToolUse registration, invoked its command directly with a fixture Edit event, and observed the binding refusal returned by the hook via critx-runners. A real Claude Code session did not run",
+  "cases": [
+    "claude-plan-binding"
+  ],
+  "operation": "PostToolUse",
+  "observed_at": "2026-12-01T20:14:43.338405+00:00",
+  "catalog_checked": true
+}

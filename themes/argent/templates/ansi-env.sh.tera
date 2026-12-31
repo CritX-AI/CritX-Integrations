@@ -1,0 +1,13 @@
+{% set mode = translation_id | split(pat="-") | last -%}
+# Source in a true-color shell. Only the three surface tokens set the background.
+export CRITX_ANSI_RESET="$(printf '\033[0m')"
+{% for token, color in page[mode] -%}
+{% if token is not matching("^[a-z_]+$") or color is not matching("^#[0-9a-fA-F]{6}$") -%}
+  {{ throw(message="Expected an Argent token name and a six-digit sRGB color") }}
+{% endif -%}
+{% set rgb = color | split(pat="") -%}
+{% set r = rgb | slice(start=2, end=4) | join(sep="") | int(base=16) -%}
+{% set g = rgb | slice(start=4, end=6) | join(sep="") | int(base=16) -%}
+{% set b = rgb | slice(start=6, end=8) | join(sep="") | int(base=16) -%}
+export CRITX_ANSI_{{ token | upper }}="$(printf '\033[{% if token in page.diagnostic_contrast.backgrounds %}48{% else %}38{% endif %};2;{{ r }};{{ g }};{{ b }}m')"
+{% endfor -%}

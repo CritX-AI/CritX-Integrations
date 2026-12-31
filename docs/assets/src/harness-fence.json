@@ -1,0 +1,76 @@
+{
+  "format": "regen.diagram/1",
+  "id": "harness-fence",
+  "title": "Edits in an assigned worktree",
+  "description": "Workspace orientation, write scope and verification after an edit.",
+  "root": "harness-fence",
+  "views": [
+    {
+      "id": "harness-fence",
+      "title": "Edits in an assigned worktree",
+      "description": "The writer gets the snapshot and brief from a startup hook, delegate observation or MCP. Herdr displays status while the selected CLI owns the work. Editor hooks check the assignment before a write. The launcher projects the assignment for shell workers. Edits invalidate the brief and queue checks. Checking a saved plan leaves it on disk without running it.",
+      "size": "fit",
+      "layout": {"kind": "architecture", "direction": "down"},
+      "nodes": [
+        {
+          "id": "hosts",
+          "label": "Model hosts",
+          "technical": "agy, codex, claude-code,\nomp, pi, vibe",
+          "data": {"kind": "component", "role": "input"}
+        },
+        {
+          "id": "panes",
+          "label": "herdr panes",
+          "technical": "Shell and status views",
+          "data": {"kind": "component", "role": "external"}
+        },
+        {
+          "id": "start",
+          "label": "Startup snapshot",
+          "technical": "SessionStart, MCP\nor delegation\ncritx.repo-brief/1",
+          "data": {"kind": "component", "role": "backend"}
+        },
+        {
+          "id": "fence",
+          "label": "Pre-tool write fence",
+          "technical": "CRITX_WRITE_FENCE\nCRITX_WRITE_FENCE_SHA256",
+          "data": {"kind": "component", "role": "boundary"}
+        },
+        {
+          "id": "launcher",
+          "label": "Launcher",
+          "technical": "Private projection for\nshell commands",
+          "data": {"kind": "component", "role": "boundary"}
+        },
+        {
+          "id": "edit",
+          "label": "After a successful edit",
+          "technical": "Brief invalidated\nIncremental check queued",
+          "data": {"kind": "component", "role": "store"}
+        },
+        {
+          "id": "queue",
+          "label": "Preview affected checks",
+          "technical": "critx_workflow_verify\naction=plan",
+          "data": {"kind": "component", "role": "backend"}
+        },
+        {
+          "id": "plan",
+          "label": "Check without execution",
+          "technical": "critx.plan/1\ncritx-runners check",
+          "data": {"kind": "component", "role": "backend"}
+        }
+      ],
+      "edges": [
+        {"id": "hosts-start", "from": "hosts", "to": "start", "label": "Writer"},
+        {"id": "panes-start", "from": "panes", "to": "start", "label": "Selected CLI"},
+        {"id": "start-fence", "from": "start", "to": "fence", "label": "Editor"},
+        {"id": "start-launcher", "from": "start", "to": "launcher", "label": "Shell"},
+        {"id": "fence-edit", "from": "fence", "to": "edit"},
+        {"id": "launcher-edit", "from": "launcher", "to": "edit"},
+        {"id": "edit-queue", "from": "edit", "to": "queue"},
+        {"id": "edit-plan", "from": "edit", "to": "plan", "label": "Edit retained"}
+      ]
+    }
+  ]
+}

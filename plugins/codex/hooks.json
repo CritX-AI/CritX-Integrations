@@ -1,0 +1,41 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(apply_patch|Bash|shell|shell_command|exec_command)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -B \"${CODEX_HOME:-$HOME/.codex}/hooks/check_plan.py\" --pre",
+            "commandWindows": "$codexRoot = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { \"$env:USERPROFILE/.codex\" }; python -I -B \"$codexRoot/hooks/check_plan.py\" --pre",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^apply_patch$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -B \"${CODEX_HOME:-$HOME/.codex}/hooks/check_plan.py\"",
+            "commandWindows": "$codexRoot = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { \"$env:USERPROFILE/.codex\" }; python -I -B \"$codexRoot/hooks/check_plan.py\"",
+            "timeout": 15
+          }
+        ]
+      },
+      {
+        "matcher": "^(Bash|shell|shell_command|exec_command)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I -B \"${CODEX_HOME:-$HOME/.codex}/hooks/check_plan.py\"",
+            "commandWindows": "$codexRoot = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { \"$env:USERPROFILE/.codex\" }; python -I -B \"$codexRoot/hooks/check_plan.py\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

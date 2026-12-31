@@ -1,0 +1,19 @@
+{
+  "name": "critx-local",
+  "owner": {
+    "name": "Jan Toennemann",
+    "email": "jt@critx.ai"
+  },
+  "metadata": {
+    "description": "Local marketplace for the separately maintained CritX Hephaestus Claude Code integration.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "critx-hephaestus",
+      "source": "./plugins/critx-hephaestus",
+      "description": "Check CritX lifecycle plans after edits or on demand during assurance-driven design. The hook never dispatches a plan.",
+      "version": "0.2.0"
+    }
+  ]
+}

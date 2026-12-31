@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "vibe-review",
+  "version": "0.2.0",
+  "description": "Read CritX artifacts structurally during assurance-driven design in a fresh Vibe CLI child with declared read-only tools. The child inherits host settings and may load global context. This establishes neither sandboxing nor reviewer independence.",
+  "author": {
+    "name": "Jan Toennemann",
+    "email": "jt@critx.ai"
+  },
+  "license": "MIT",
+  "keywords": ["critx", "review", "audit"],
+  "extensions": {
+    "ai.mistral.vibe": {
+      "schemaVersion": 1,
+      "displayName": "CritX Independent Review",
+      "toolNamespace": "vibeReview"
+    }
+  }
+}

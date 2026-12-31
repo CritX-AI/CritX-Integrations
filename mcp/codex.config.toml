@@ -1,0 +1,8 @@
+[mcp_servers.critx-lcm]
+command = "/absolute/bin/critx-workflow-mcp"
+args = [
+  "--root", "/absolute/workspace",
+  "--memory", "--native", "--root", "/absolute/private/atlas/sprint1",
+  "--mission", "atlas", "--session", "sprint1", "--backend", "file", "--store", "notes",
+]
+env_vars = ["CRITX_MEMORY_MODE", "CRITX_NATIVE_MEMORY", "OMP_PROFILE", "PI_PROFILE"]

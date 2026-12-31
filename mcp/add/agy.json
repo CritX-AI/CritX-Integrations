@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "regen": {
+      "command": "/absolute/bin/regen",
+      "args": ["mcp"],
+      "disabled": false
+    },
+    "critx-workflow": {
+      "command": "/absolute/foundation-0.4.0/bin/critx-workflow-mcp",
+      "args": ["--root", "/absolute/workspace"],
+      "disabled": false
+    },
+    "critx-cert": {
+      "command": "/absolute/foundation-0.4.0/bin/critx-cert-mcp",
+      "args": ["--root", "/absolute/examination"],
+      "disabled": false
+    }
+  }
+}

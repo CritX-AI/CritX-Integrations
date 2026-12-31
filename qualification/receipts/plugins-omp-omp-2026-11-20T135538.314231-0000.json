@@ -1,0 +1,24 @@
+{
+  "unit": "plugins/omp",
+  "version": "0.2.0",
+  "declaration_sha256": "5eef7d47c0fed3c1cd3f4b19d799aef1cd46ab547b8517470965636c0a32a44b",
+  "host": "omp",
+  "host_version": "18.22.0",
+  "needed": {
+    "lower": "18.12.2",
+    "lower_inclusive": true,
+    "upper": "19.0.0",
+    "upper_inclusive": false
+  },
+  "platform": "linux-x86_64-native",
+  "products": {},
+  "disabled": [],
+  "os_release": "7.3.4-1-cachyos",
+  "unit_sha256": "9a8b4d74db1acca54bdf13c7f31115444ad5a66102ac9a9fd90146172c2ccf44",
+  "result": "passed",
+  "detail": "OMP advertised check, accounts, model, reasoning and context commands over RPC; harness found project routes and no model turn",
+  "cases": [],
+  "operation": "list-commands",
+  "observed_at": "2026-11-20T13:55:38.314231+00:00",
+  "catalog_checked": false
+}
