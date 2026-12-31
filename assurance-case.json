@@ -257,7 +257,7 @@
         },
         {
           "path": "COMPATIBILITY.md",
-          "sha256": "sha256:2349385e56266a644c535204bf4721452a4d6e9fd76ff80559b69cebe8c1ec3c"
+          "sha256": "sha256:342f398ea57291e40df0e25afd7859949b0c1f2c202d8e4f142d9a59da2071c9"
         },
         {
           "path": "ci/render-compat",
@@ -420,20 +420,20 @@
           "sha256": "sha256:b752b44a6e7901c087d1914e4077a1fc4ff65884cd1a7c1a2f4bd0a4936a93f2"
         },
         {
-          "path": "qualification/receipts/plugins-omp-omp-affected_checks-2026-12-31T195928.541319-0000.json",
-          "sha256": "sha256:5a1934467b3e594aaf1c808704982ef6f2a6d27d7054bc9b59ccb7ab8151fb61"
+          "path": "qualification/receipts/plugins-omp-omp-affected_checks-2026-12-31T223607.795910-0000.json",
+          "sha256": "sha256:9423497ff24a5deddc04628b96466ebd9cf99542f6c05be05fbc7da13fa0e640"
         },
         {
-          "path": "qualification/receipts/plugins-omp-omp-inspection-2026-12-31T195928.541475-0000.json",
-          "sha256": "sha256:28ab14b51e55010252b2e5d6a1ccc0da64f29eaa1347d7568765ccf0de15267c"
+          "path": "qualification/receipts/plugins-omp-omp-inspection-2026-12-31T223607.796264-0000.json",
+          "sha256": "sha256:ebd77ceaede29c27f9a31ce55174a609e7e6731b513340db3f5b5df5b8512120"
         },
         {
-          "path": "qualification/receipts/plugins-omp-omp-startup-2026-12-31T195928.540995-0000.json",
-          "sha256": "sha256:7fdecdeffa898a46d642f5092b215aa2832a0abf29830c68f16ce16dadb19980"
+          "path": "qualification/receipts/plugins-omp-omp-startup-2026-12-31T223607.795469-0000.json",
+          "sha256": "sha256:b745569e482558d990dd52ee2e8881b8d30b44651ee97d0a75808982da383a87"
         },
         {
-          "path": "qualification/receipts/plugins-omp-omp-write_prevention-2026-12-31T195928.541610-0000.json",
-          "sha256": "sha256:d68749ab7704a3bcf68163836dab3c6a841886c94d49176d750cb90ed26c3158"
+          "path": "qualification/receipts/plugins-omp-omp-write_prevention-2026-12-31T223607.796472-0000.json",
+          "sha256": "sha256:18b2c89dd62fd7b2596bd54e2d52d32222e225c05e98f9fd694f4828d9ea68c5"
         },
         {
           "path": "qualification/receipts/plugins-pi-pi-affected_checks-2026-12-31T223527.544976-0000.json",
@@ -519,7 +519,7 @@
         },
         {
           "path": "plugins/omp/extensions/critx/file-operations.test.ts",
-          "sha256": "sha256:ba256997c0735d241bc7ad8f9826234189cfcfa265e53c34262ada910238c6af"
+          "sha256": "sha256:275c1eefb772e2f2dcdd688ec0d181c4c6f3eebffd5c11e94b7312a4bf841620"
         },
         {
           "path": "qualification/test_contracts.py",
@@ -1034,7 +1034,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "plugins/omp/extensions/critx/native-memory.test.ts",
-        "sha256": "sha256:de38ed4ab079a3f86f0ea4c78342a61f9756b45c1a0e4128f1bf28b8781b164c",
+        "sha256": "sha256:85c8c50d07847dc8abf256867c59f836333100892aab43dc4f34fd4cc4df9369",
         "kind": "design",
         "dimension": "evidence_linked",
         "class": "design_record"
