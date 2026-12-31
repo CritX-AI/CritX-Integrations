@@ -1,4 +1,5 @@
-# Runs on ci/<all|linux|windows|macos>/<name> pushes or manual dispatch.
+# Pushes and pull requests to main run all three platform suites.
+# Push to ci/<all|linux|windows|macos>/<name> or select a target on manual dispatch.
 # These images run the suites. For observed host operations, see COMPATIBILITY.md.
 # Images: Arch Linux (glibc 2.44) on ubuntu-26.04; windows-2025-vs2026
 # (Server 2025 x64 build 26100, not Windows 11); xcode-27 (macOS 27.0.1 arm64).
@@ -6,7 +7,9 @@
 name: Native suite checks
 on:
   push:
-    branches: ["ci/all/*", "ci/linux/*", "ci/windows/*", "ci/macos/*"]
+    branches: [main, "ci/all/*", "ci/linux/*", "ci/windows/*", "ci/macos/*"]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
     inputs:
       targets:
@@ -23,8 +26,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ci-${{ github.ref }}-${{ inputs.targets }}
-  cancel-in-progress: true
+  group: ci-${{ github.ref }}-${{ github.ref == 'refs/heads/main' && github.run_id || github.event.pull_request.head.sha || inputs.targets || github.event_name }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 defaults:
   run:
@@ -57,7 +60,7 @@ jobs:
       - name: Resolve locked guidelines and sibling releases
         id: resolve
         env:
-          SIBLING_TOKEN: ${{ secrets.CRITX_SIBLING_READ_TOKEN || github.token }}
+          SIBLING_TOKEN: ${{ github.event_name != 'pull_request' && secrets.CRITX_SIBLING_READ_TOKEN || github.token }}
         run: |
           record_commit() {
             [[ $2 =~ ^[0-9a-f]{40}$ ]] || { echo "::error::Missing or invalid commit for $1"; exit 1; }
@@ -91,6 +94,8 @@ jobs:
     needs: siblings
     timeout-minutes: 90
     if: >-
+      github.event_name == 'pull_request' ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
       (github.event_name == 'workflow_dispatch' && (inputs.targets == 'all' || inputs.targets == 'linux')) ||
       (github.event_name == 'push' && (startsWith(github.ref_name, 'ci/all/') || startsWith(github.ref_name, 'ci/linux/')))
     name: ${{ matrix.target }}
@@ -139,35 +144,35 @@ jobs:
           repository: CritX-AI/critx-guidelines
           ref: ${{ needs.siblings.outputs.guidelines }}
           path: critx-guidelines
-          token: ${{ secrets.CRITX_SIBLING_READ_TOKEN || github.token }}
+          token: ${{ github.event_name != 'pull_request' && secrets.CRITX_SIBLING_READ_TOKEN || github.token }}
           persist-credentials: false
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           repository: CritX-AI/critx-workflow
           ref: ${{ needs.siblings.outputs.workflow }}
           path: critx-workflow
-          token: ${{ secrets.CRITX_SIBLING_READ_TOKEN || github.token }}
+          token: ${{ github.event_name != 'pull_request' && secrets.CRITX_SIBLING_READ_TOKEN || github.token }}
           persist-credentials: false
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           repository: CritX-AI/ReGen
           ref: ${{ needs.siblings.outputs.regen }}
           path: ReGen
-          token: ${{ secrets.CRITX_SIBLING_READ_TOKEN || github.token }}
+          token: ${{ github.event_name != 'pull_request' && secrets.CRITX_SIBLING_READ_TOKEN || github.token }}
           persist-credentials: false
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           repository: CritX-AI/critx-foundation
           ref: ${{ needs.siblings.outputs.foundation }}
           path: critx-foundation
-          token: ${{ secrets.CRITX_SIBLING_READ_TOKEN || github.token }}
+          token: ${{ github.event_name != 'pull_request' && secrets.CRITX_SIBLING_READ_TOKEN || github.token }}
           persist-credentials: false
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           repository: CritX-AI/critx-cert
           ref: ${{ needs.siblings.outputs.cert }}
           path: critx-cert
-          token: ${{ secrets.CRITX_SIBLING_READ_TOKEN || github.token }}
+          token: ${{ github.event_name != 'pull_request' && secrets.CRITX_SIBLING_READ_TOKEN || github.token }}
           persist-credentials: false
       - name: Verify sibling checkouts against resolved commits
         run: |
@@ -322,6 +327,8 @@ jobs:
     needs: siblings
     timeout-minutes: 90
     if: >-
+      github.event_name == 'pull_request' ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
       (github.event_name == 'workflow_dispatch' && (inputs.targets == 'all' || inputs.targets == 'macos')) ||
       (github.event_name == 'push' && (startsWith(github.ref_name, 'ci/all/') || startsWith(github.ref_name, 'ci/macos/')))
     name: ${{ matrix.target }}
@@ -342,6 +349,8 @@ jobs:
     needs: siblings
     timeout-minutes: 90
     if: >-
+      github.event_name == 'pull_request' ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
       (github.event_name == 'workflow_dispatch' && (inputs.targets == 'all' || inputs.targets == 'windows')) ||
       (github.event_name == 'push' && (startsWith(github.ref_name, 'ci/all/') || startsWith(github.ref_name, 'ci/windows/')))
     name: ${{ matrix.target }}
