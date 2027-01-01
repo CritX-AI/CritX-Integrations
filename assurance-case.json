@@ -6,8 +6,8 @@
     "subject": "Foundation 0.4.0 workspace orientation, assigned writes, affected checks, memory isolation, delegation, offline ADD examination and operation-specific evidence across seven integrations",
     "root_goal": "G1",
     "revision": {
-      "number": 33,
-      "predecessor_sha256": "sha256:9bd576d614671d95ab5c2570a8be3cb4537db98c44ef26cc7cf3a7d4558833ae"
+      "number": 34,
+      "predecessor_sha256": "sha256:0b6892f1e38b0a509d6d0746cf09540f0dd358658e2560ff3126f179c66833e8"
     },
     "modules": []
   },
@@ -515,7 +515,7 @@
         },
         {
           "path": ".github/workflows/ci.yml",
-          "sha256": "sha256:d84e5e88048fa0e66cbf33467e6c20fb8429507504cf711feb49e856564386b9"
+          "sha256": "sha256:d20e89acd2b728d82a2f38790e020c904a1f5c690da2409ee597ee0eb098248c"
         },
         {
           "path": "MAINTAINERS.md",
