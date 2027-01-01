@@ -132,7 +132,7 @@ jobs:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
           repository: CritX-AI/critx-workflow
-          ref: refs/tags/v0.2.0
+          ref: 4a346768c54eb4353a40aa43d1057192e842cf0c # v0.2.0
           path: critx-workflow
           sparse-checkout: crates/critx-runners/catalog/cases
           persist-credentials: false
@@ -162,11 +162,12 @@ jobs:
       - name: Install the pinned Rust toolchain
         run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
       - name: Install pinned tools from crates.io
+        id: tools
         run: |
-          cargo install --locked --root "$RUNNER_TEMP/tools" critx-workflow --version 0.2.0 --features mcp --bin critx-workflow --bin critx-workflow-mcp
-          cargo install --locked --root "$RUNNER_TEMP/tools" critx-runners --version 0.2.0 --bin critx-runners
-          cargo install --locked --root "$RUNNER_TEMP/tools" regen-cli --version 2.2.0 --bin regen
-          cargo install --locked --root "$RUNNER_TEMP/tools" critx-cert --version 0.3.0 --features cli,mcp --bin critx-cert --bin critx-cert-mcp
+          cargo install --locked --root "$RUNNER_TEMP/tools" critx-workflow --version "=0.2.0" --features mcp --bin critx-workflow --bin critx-workflow-mcp
+          cargo install --locked --root "$RUNNER_TEMP/tools" critx-runners --version "=0.2.0" --bin critx-runners
+          cargo install --locked --root "$RUNNER_TEMP/tools" regen-cli --version "=2.2.0" --bin regen
+          cargo install --locked --root "$RUNNER_TEMP/tools" critx-cert --version "=0.3.0" --features cli,mcp --bin critx-cert --bin critx-cert-mcp
           echo "$RUNNER_TEMP/tools/bin" >> "$GITHUB_PATH"
       - name: Check the guidelines lock and delegation routes
         working-directory: ${{ env.PRODUCT }}
@@ -230,7 +231,7 @@ jobs:
         run: bun --no-install test ./plugins/omp/extensions/critx
       - name: Examine assurance case offline with CERT
         id: cert
-        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         working-directory: ${{ env.PRODUCT }}
         run: |
           exe=''
