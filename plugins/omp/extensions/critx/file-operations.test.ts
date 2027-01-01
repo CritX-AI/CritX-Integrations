@@ -43,8 +43,9 @@ function checkBoundary(name: string, source: string) {
 test("only audited operations may change files in the installed OMP unit", () => {
   const root = fileURLToPath(new URL("../../", import.meta.url));
   for (const name of [...new Bun.Glob("**/*.{js,ts,mjs,cjs,mts,cts}").scanSync({cwd:root}), "../../scripts/native-memory.ts"]) {
-    if (name.includes("node_modules/") || name.startsWith("fixtures/") || name.endsWith(".test.ts")) continue;
-    checkBoundary(name,fs.readFileSync(path.join(root,name),"utf8"));
+    const posixName = name.replaceAll("\\", "/");
+    if (posixName.includes("node_modules/") || posixName.startsWith("fixtures/") || posixName.endsWith(".test.ts")) continue;
+    checkBoundary(posixName,fs.readFileSync(path.join(root,name),"utf8"));
   }
 });
 

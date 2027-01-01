@@ -46,11 +46,13 @@ access = "read"
 isolated = true
 summary = "plan and governance criticism"
 
+# Under AoU-1, AoU-4 and AoU-6, all Codex writers except implement-codex run unsandboxed with guarded Cargo.
 [roles.formal]
 agent = "codex"
 model = "gpt-6.3-astra"
 effort = "max"
 access = "write"
+sandbox = false
 summary = "formalization, proofs and model work"
 
 [roles.implement-codex]
@@ -66,6 +68,7 @@ agent = "codex"
 model = "gpt-6.3-astra"
 effort = "high"
 access = "write"
+sandbox = false
 summary = "larger implementation and testing"
 
 [roles.implement-add]
@@ -73,6 +76,7 @@ agent = "codex"
 model = "gpt-6.3-astra"
 effort = "max"
 access = "write"
+sandbox = false
 summary = "GSN design with a fenced worktree, critx.repo-brief/1 observations and affected checks"
 
 [roles.implement-kernel]
@@ -80,6 +84,7 @@ agent = "codex"
 model = "gpt-6.3-astra"
 effort = "max"
 access = "write"
+sandbox = false
 summary = "critx-wire and kernel optimization"
 
 [roles.implement-small]
@@ -87,6 +92,7 @@ agent = "codex"
 model = "gpt-6.3-astra"
 effort = "medium"
 access = "write"
+sandbox = false
 summary = "small, well-specified changes"
 
 [roles.implement-security]
@@ -95,6 +101,7 @@ model = "gpt-6-sol"
 daybreak = true
 effort = "high"
 access = "write"
+sandbox = false
 summary = "security-conscious implementation and trust boundaries"
 
 [roles.implement-visual]
@@ -102,6 +109,7 @@ agent = "codex"
 model = "gpt-6.3-astra"
 effort = "high"
 access = "write"
+sandbox = false
 summary = "visual, UX and diagram implementation"
 
 [roles.implement-writing]

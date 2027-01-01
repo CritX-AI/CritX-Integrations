@@ -7,6 +7,7 @@ import select
 import shutil
 import subprocess
 import tempfile
+import time
 import tomllib
 import unittest
 from contextlib import contextmanager
@@ -20,6 +21,11 @@ HOSTS = ("codex", "claude-code", "agy", "omp", "vibe", "pi")
 NAME = "critx-lcm"
 CONTEXT, MEMORY = "critx_context", "critx_memory"
 PROTOCOL = "2025-11-25"
+# Hosted CI runs unoptimized binaries, including first-call schema compilation.
+RPC_TIMEOUT = 30
+CMD_TIMEOUT = 30
+SHUTDOWN_TIMEOUT = 15
+MAX_REPLY_BYTES = 2 << 20
 
 
 def frame(method: str, params: dict, seq: int | None = None) -> bytes:
@@ -56,7 +62,7 @@ class Handoff(unittest.TestCase):
     def command(self, *args: str | Path, **env: str) -> str:
         return subprocess.run(args, cwd=self.workspace, env=self.env | env, check=True,
                               stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                              text=True, timeout=15).stdout
+                              text=True, timeout=CMD_TIMEOUT).stdout
 
     def template(self, host: str) -> tuple[str, list[str]]:
         if host == "vibe":
@@ -154,6 +160,7 @@ class Handoff(unittest.TestCase):
         with subprocess.Popen([command, *args], cwd=self.workspace, env=self.env,
                               stdin=subprocess.PIPE, stdout=subprocess.PIPE) as child:
             self.child = child
+            self.pending = bytearray()
             self.seq = 1
             try:
                 info = self.exchange(self.initialize)
@@ -165,9 +172,10 @@ class Handoff(unittest.TestCase):
             finally:
                 child.stdin.close()
                 try:
-                    child.wait(timeout=5)
+                    child.wait(timeout=SHUTDOWN_TIMEOUT)
                 except subprocess.TimeoutExpired:
                     child.kill()
+                    child.wait()
                     raise
             self.assertEqual(child.returncode, 0)
 
@@ -186,8 +194,22 @@ class Handoff(unittest.TestCase):
     def exchange(self, line: bytes) -> dict:
         self.child.stdin.write(line)
         self.child.stdin.flush()
-        self.assertTrue(select.select([self.child.stdout], [], [], 5)[0], "MCP reply timed out")
-        reply = json.loads(self.child.stdout.readline(2 << 20))
+        # Read the fd directly so select never misses a buffered reply.
+        fd = self.child.stdout.fileno()
+        deadline = time.monotonic() + RPC_TIMEOUT
+        end = self.pending.find(b"\n")
+        while end < 0:
+            size = len(self.pending)
+            self.assertLess(size, MAX_REPLY_BYTES, "MCP reply exceeds size limit")
+            remaining = deadline - time.monotonic()
+            if remaining <= 0 or not select.select([fd], [], [], remaining)[0]:
+                self.fail("MCP reply timed out")
+            chunk = os.read(fd, min(65536, MAX_REPLY_BYTES - size))
+            self.assertTrue(chunk, "MCP server closed stdout before completing reply")
+            self.pending.extend(chunk)
+            end = self.pending.find(b"\n", size)
+        reply = json.loads(self.pending[:end])
+        del self.pending[:end + 1]
         self.assertEqual(reply["id"], self.seq)
         return reply["result"]
 
@@ -476,6 +498,6 @@ class Handoff(unittest.TestCase):
 
     def refused(self, args: list[str], **env: str) -> None:
         result = subprocess.run([self.server, *args], cwd=self.workspace, env=self.env | env,
-                                input=self.initialize, capture_output=True, timeout=5)
+                                input=self.initialize, capture_output=True, timeout=CMD_TIMEOUT)
         self.assertEqual(result.returncode, 2)
         self.assertEqual(result.stdout, b"")

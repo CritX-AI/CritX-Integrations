@@ -1,4 +1,5 @@
-# Runs on ci/<all|linux|windows|macos>/<name> pushes or manual dispatch.
+# Pushes and pull requests to main run all three platform suites.
+# Push to ci/<all|linux|windows|macos>/<name> or select a target on manual dispatch.
 # These images run the suites. For observed host operations, see COMPATIBILITY.md.
 # Images: Arch Linux (glibc 2.44) on ubuntu-26.04; windows-2025-vs2026
 # (Server 2025 x64 build 26100, not Windows 11); xcode-27 (macOS 27.0.1 arm64).
@@ -6,7 +7,9 @@
 name: Native suite checks
 on:
   push:
-    branches: ["ci/all/*", "ci/linux/*", "ci/windows/*", "ci/macos/*"]
+    branches: [main, "ci/all/*", "ci/linux/*", "ci/windows/*", "ci/macos/*"]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
     inputs:
       targets:
@@ -23,8 +26,8 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ci-${{ github.ref }}-${{ inputs.targets }}
-  cancel-in-progress: true
+  group: ci-${{ github.ref }}-${{ github.ref == 'refs/heads/main' && github.run_id || github.event.pull_request.head.sha || inputs.targets || github.event_name }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 defaults:
   run:
@@ -38,59 +41,11 @@ env:
   GIT_CONFIG_VALUE_0: 'false'
 
 jobs:
-  # Select one revision per sibling for all platforms, even if review moves during the run.
-  siblings:
-    runs-on: ubuntu-26.04
-    timeout-minutes: 5
-    outputs:
-      guidelines: ${{ steps.resolve.outputs.guidelines }}
-      workflow: ${{ steps.resolve.outputs.workflow }}
-      regen: ${{ steps.resolve.outputs.regen }}
-      foundation: ${{ steps.resolve.outputs.foundation }}
-      cert: ${{ steps.resolve.outputs.cert }}
-    steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-        with:
-          sparse-checkout: critx-guidelines.lock
-          sparse-checkout-cone-mode: false
-          persist-credentials: false
-      - name: Resolve locked guidelines and sibling releases
-        id: resolve
-        env:
-          SIBLING_TOKEN: ${{ secrets.CRITX_SIBLING_READ_TOKEN || github.token }}
-        run: |
-          record_commit() {
-            [[ $2 =~ ^[0-9a-f]{40}$ ]] || { echo "::error::Missing or invalid commit for $1"; exit 1; }
-            echo "$1=$2" >> "$GITHUB_OUTPUT"
-          }
-          guidelines=$(jq -er '.commit | strings' critx-guidelines.lock)
-          record_commit guidelines "$guidelines"
-
-          auth=$(printf 'x-access-token:%s' "$SIBLING_TOKEN" | base64 -w 0)
-          echo "::add-mask::$auth"
-          export SIBLING_AUTH="AUTHORIZATION: basic $auth"
-          resolve_release() {
-            local key=$1 repo=$2 tag="refs/tags/$3"
-            local refs sha ref peeled='' release=''
-            refs=$(git --config-env=http.https://github.com/.extraheader=SIBLING_AUTH \
-              ls-remote "https://github.com/CritX-AI/$repo.git" "$tag" "$tag^{}")
-            while read -r sha ref; do
-              case "$ref" in
-                "$tag^{}") peeled=$sha ;;
-                "$tag") release=$sha ;;
-              esac
-            done <<< "$refs"
-            record_commit "$key" "${peeled:-$release}"
-          }
-          resolve_release workflow critx-workflow v0.2.0
-          resolve_release regen ReGen v2.2.0
-          resolve_release foundation critx-foundation v0.4.0
-          resolve_release cert critx-cert v0.3.0
-
   linux:
-    needs: siblings
     timeout-minutes: 90
     if: >-
+      github.event_name == 'pull_request' ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
       (github.event_name == 'workflow_dispatch' && (inputs.targets == 'all' || inputs.targets == 'linux')) ||
       (github.event_name == 'push' && (startsWith(github.ref_name, 'ci/all/') || startsWith(github.ref_name, 'ci/linux/')))
     name: ${{ matrix.target }}
@@ -115,7 +70,16 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           echo "Server = https://archive.archlinux.org/repos/2026/11/08/\$repo/os/\$arch" > /etc/pacman.d/mirrorlist
-          pacman -Sy --noconfirm --needed git python python-pip nodejs base-devel rustup
+          for attempt in {1..6}; do
+            if pacman -Sy --disable-download-timeout --noconfirm --needed git python python-pip nodejs base-devel rustup; then
+              break
+            fi
+            if (( attempt == 6 )); then
+              echo '::error::Failed to install Arch checkout tools after 6 attempts.'
+              exit 1
+            fi
+            sleep 15
+          done
           libc=$(getconf GNU_LIBC_VERSION)
           echo "::notice::$(uname -m) $libc"
           [[ $(uname -m) == x86_64 && $libc == 'glibc 2.44' ]] || { echo '::error::Expected x86_64 with glibc 2.44.'; exit 1; }
@@ -135,64 +99,42 @@ jobs:
           echo "::notice::$ImageOS $ImageVersion $RUNNER_ARCH $version"
           [[ $RUNNER_ARCH == X64 && $version =~ 10\.0\.26100\.[0-9]+ ]] || { echo '::error::Expected x64 Windows Server build 10.0.26100.'; exit 1; }
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-        with:
-          repository: CritX-AI/critx-guidelines
-          ref: ${{ needs.siblings.outputs.guidelines }}
-          path: critx-guidelines
-          token: ${{ secrets.CRITX_SIBLING_READ_TOKEN || github.token }}
-          persist-credentials: false
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-        with:
-          repository: CritX-AI/critx-workflow
-          ref: ${{ needs.siblings.outputs.workflow }}
-          path: critx-workflow
-          token: ${{ secrets.CRITX_SIBLING_READ_TOKEN || github.token }}
-          persist-credentials: false
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-        with:
-          repository: CritX-AI/ReGen
-          ref: ${{ needs.siblings.outputs.regen }}
-          path: ReGen
-          token: ${{ secrets.CRITX_SIBLING_READ_TOKEN || github.token }}
-          persist-credentials: false
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-        with:
-          repository: CritX-AI/critx-foundation
-          ref: ${{ needs.siblings.outputs.foundation }}
-          path: critx-foundation
-          token: ${{ secrets.CRITX_SIBLING_READ_TOKEN || github.token }}
-          persist-credentials: false
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
-        with:
-          repository: CritX-AI/critx-cert
-          ref: ${{ needs.siblings.outputs.cert }}
-          path: critx-cert
-          token: ${{ secrets.CRITX_SIBLING_READ_TOKEN || github.token }}
-          persist-credentials: false
-      - name: Verify sibling checkouts against resolved commits
-        run: |
-          verify_checkout() {
-            local head
-            head=$(git -C "$1" rev-parse HEAD)
-            [[ $head =~ ^[0-9a-f]{40}$ && $head == "$2" ]] || { echo "::error::Unexpected HEAD for $1"; exit 1; }
-            printf '%s  %s\n' "$head" "$1" >> "$RUNNER_TEMP/sibling-commits.txt"
-          }
-          verify_checkout critx-guidelines "${{ needs.siblings.outputs.guidelines }}"
-          verify_checkout critx-workflow "${{ needs.siblings.outputs.workflow }}"
-          verify_checkout ReGen "${{ needs.siblings.outputs.regen }}"
-          verify_checkout critx-foundation "${{ needs.siblings.outputs.foundation }}"
-          verify_checkout critx-cert "${{ needs.siblings.outputs.cert }}"
-      - name: Archive verified sibling commits
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        with:
-          name: sibling-commits-${{ matrix.target }}
-          path: ${{ runner.temp }}/sibling-commits.txt
-          if-no-files-found: error
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         id: checkout
         with:
           path: ${{ env.PRODUCT }}
           fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        if: runner.os != 'Linux'
+        with:
+          python-version: '3.13.9'
+      - name: Read locked guidelines commit
+        id: lock
+        working-directory: ${{ env.PRODUCT }}
+        run: |
+          python - <<'PYTHON' >> "$GITHUB_OUTPUT"
+          import json, re
+          with open("critx-guidelines.lock", "rb") as lock:
+              data = lock.read(65537)
+          if len(data) > 65536:
+              raise SystemExit("critx-guidelines.lock exceeds 64 KiB")
+          commit = json.loads(data)["commit"]
+          if not isinstance(commit, str) or not re.fullmatch(r"[0-9a-fA-F]{40}", commit):
+              raise SystemExit("Expected a 40-hex commit in critx-guidelines.lock")
+          print(f"guidelines={commit}")
+          PYTHON
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: CritX-AI/critx-guidelines
+          ref: ${{ steps.lock.outputs.guidelines }}
+          path: critx-guidelines
+          persist-credentials: false
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: CritX-AI/critx-workflow
+          ref: 4a346768c54eb4353a40aa43d1057192e842cf0c # v0.2.0
+          path: critx-workflow
+          sparse-checkout: crates/critx-runners/catalog/cases
           persist-credentials: false
       # Bun is not in the setup catalog. These archive digests are from
       # https://github.com/oven-sh/bun/releases/tag/bun-v1.4.4 .
@@ -210,10 +152,6 @@ jobs:
             Linux) bsdtar -xf bun.zip "$BUN_ASSET/bun" ;;
           esac
           echo "$RUNNER_TEMP/$BUN_ASSET" >> "$GITHUB_PATH"
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
-        if: runner.os != 'Linux'
-        with:
-          python-version: '3.13.9'
       - name: Install qualification dependencies
         working-directory: ${{ env.PRODUCT }}
         run: |
@@ -222,13 +160,19 @@ jobs:
           "$bin/python" -m pip install -r qualification/requirements.txt
           "$bin/python" -c 'import os, sys; print(os.path.dirname(sys.executable))' >> "$GITHUB_PATH"
       - name: Install the pinned Rust toolchain
-        run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
-      - name: Build Workflow and the plan checker
-        working-directory: critx-workflow
         run: |
-          cargo --config ci/cargo-siblings.toml build --locked -p critx-workflow -p critx-runners \
-            --features critx-workflow/mcp --bin critx-workflow --bin critx-workflow-mcp --bin critx-runners
-          python -c 'from pathlib import Path; print(Path("target/debug").resolve())' >> "$GITHUB_PATH"
+          export CARGO_HOME="$RUNNER_TEMP/cargo"
+          export RUSTUP_HOME="$RUNNER_TEMP/rustup"
+          printf 'CARGO_HOME=%s\nRUSTUP_HOME=%s\n' "$CARGO_HOME" "$RUSTUP_HOME" >> "$GITHUB_ENV"
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --no-self-update
+      - name: Install pinned tools from crates.io
+        id: tools
+        run: |
+          cargo install --locked --root "$RUNNER_TEMP/tools" critx-workflow --version "=0.2.0" --features mcp --bin critx-workflow --bin critx-workflow-mcp
+          cargo install --locked --root "$RUNNER_TEMP/tools" critx-runners --version "=0.2.0" --bin critx-runners
+          cargo install --locked --root "$RUNNER_TEMP/tools" regen-cli --version "=2.2.0" --bin regen
+          cargo install --locked --root "$RUNNER_TEMP/tools" critx-cert --version "=0.3.0" --features cli,mcp --bin critx-cert --bin critx-cert-mcp
+          echo "$RUNNER_TEMP/tools/bin" >> "$GITHUB_PATH"
       - name: Check the guidelines lock and delegation routes
         working-directory: ${{ env.PRODUCT }}
         run: |
@@ -248,11 +192,6 @@ jobs:
           for manifest in plugins/*/compat.json; do
             python ci/compat "${manifest%/compat.json}" --validate
           done
-      - name: Build the table renderer
-        working-directory: ReGen
-        run: |
-          cargo build --locked -p regen-cli
-          python -c 'from pathlib import Path; print(Path("target/debug").resolve())' >> "$GITHUB_PATH"
       - name: Check generated table for drift
         working-directory: ${{ env.PRODUCT }}
         run: |
@@ -268,12 +207,14 @@ jobs:
         working-directory: ${{ env.PRODUCT }}
         env:
           COMPAT_WORK: ${{ runner.temp }}/qualification
-          BEFORE: ${{ github.event.before }}
+          BEFORE: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
           HOST_PIN: ${{ inputs.host }}
           PRODUCT_RELEASE: ${{ inputs.product }}
         run: |
           select=()
-          if [[ -n $BEFORE && ! $BEFORE =~ ^0+$ ]]; then select+=(--base "$BEFORE"); fi
+          if [[ -n $BEFORE && ! $BEFORE =~ ^0+$ ]] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            select+=(--base "$BEFORE")
+          fi
           if [[ -n $HOST_PIN ]]; then select+=(--host "$HOST_PIN"); fi
           if [[ -n $PRODUCT_RELEASE ]]; then select+=(--product "$PRODUCT_RELEASE"); fi
           set -o pipefail
@@ -294,21 +235,17 @@ jobs:
         run: bun --no-install test ./plugins/omp/extensions/critx
       - name: Examine assurance case offline with CERT
         id: cert
-        if: ${{ !cancelled() && steps.checkout.outcome == 'success' }}
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         working-directory: ${{ env.PRODUCT }}
         run: |
           exe=''
           if [[ $RUNNER_OS == Windows ]]; then exe=.exe; fi
-          cargo --config ../critx-cert/ci/cargo-siblings.toml build --locked \
-            --manifest-path ../critx-cert/Cargo.toml --features cli,mcp --bin critx-cert --bin critx-cert-mcp \
-            --target-dir "$RUNNER_TEMP/cert-target"
-          python ci/cert_gate.py case --cert "$RUNNER_TEMP/cert-target/debug/critx-cert$exe" --repo . --format json > "$RUNNER_TEMP/examination.json"
+          python ci/cert_gate.py case --cert "$RUNNER_TEMP/tools/bin/critx-cert$exe" --repo . --format json > "$RUNNER_TEMP/examination.json"
       - name: Test MCP handoff with the selected Workflow, ReGen and CERT binaries
         if: runner.os != 'Windows'
         working-directory: ${{ env.PRODUCT }}
         run: |
-          export PATH="$RUNNER_TEMP/cert-target/debug:$PATH"
-          export CRITX_QUALIFICATION_WORKFLOW="$(command -v critx-workflow)"
+          export CRITX_QUALIFICATION_WORKFLOW="$RUNNER_TEMP/tools/bin/critx-workflow"
           python -I -B -m unittest discover -v -s mcp/tests
       - name: Upload CERT case examination
         if: ${{ !cancelled() && steps.cert.outcome != 'skipped' }}
@@ -319,9 +256,10 @@ jobs:
           if-no-files-found: error
 
   macos:
-    needs: siblings
     timeout-minutes: 90
     if: >-
+      github.event_name == 'pull_request' ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
       (github.event_name == 'workflow_dispatch' && (inputs.targets == 'all' || inputs.targets == 'macos')) ||
       (github.event_name == 'push' && (startsWith(github.ref_name, 'ci/all/') || startsWith(github.ref_name, 'ci/macos/')))
     name: ${{ matrix.target }}
@@ -339,9 +277,10 @@ jobs:
     steps: *suite_steps
 
   windows:
-    needs: siblings
     timeout-minutes: 90
     if: >-
+      github.event_name == 'pull_request' ||
+      (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
       (github.event_name == 'workflow_dispatch' && (inputs.targets == 'all' || inputs.targets == 'windows')) ||
       (github.event_name == 'push' && (startsWith(github.ref_name, 'ci/all/') || startsWith(github.ref_name, 'ci/windows/')))
     name: ${{ matrix.target }}

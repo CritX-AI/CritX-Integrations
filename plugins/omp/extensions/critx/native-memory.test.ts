@@ -152,7 +152,7 @@ test("topic ceilings are bounded and existing registrations cannot be created im
   } finally { fs.rmSync(f.root, { recursive: true }); }
 });
 
-test("host marker confinement accepts 0755 below an actual private ancestor, never shared paths or aliases", () => {
+test("host marker confinement accepts 0755 below an actual private ancestor, never shared paths or aliases", { skip: !unixCustody }, () => {
   const f = fixture();
   try {
     const hostSessions = path.join(f.root, "ordinary-sessions"); fs.mkdirSync(hostSessions, { mode: 0o755 });
@@ -164,7 +164,7 @@ test("host marker confinement accepts 0755 below an actual private ancestor, nev
   } finally { fs.rmSync(f.root, { recursive: true }); }
 });
 
-test("raw roots bind both actual host identity and file, separate from stable project roots", () => {
+test("raw roots bind both actual host identity and file, separate from stable project roots", { skip: !unixCustody }, () => {
   const config = parseNativeMemoryConfiguration({ enabled: true, mode: "native", binary: "/exact/workflow", stateDirectory: "/private/state", missionPrefix: "mission" })!;
   const first = rawContextSelection(config, "first", "/host/first.jsonl");
   assert.match(first.root, /^\/private\/state\/contexts\/[a-f0-9]{64}$/u);

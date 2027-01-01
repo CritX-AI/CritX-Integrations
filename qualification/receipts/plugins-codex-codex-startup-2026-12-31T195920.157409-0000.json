@@ -1,0 +1,56 @@
+{
+  "unit": "plugins/codex",
+  "version": "0.2.0",
+  "declaration_sha256": "32f15fb6c058de0ed49b5880528ebba4c68bdbbcfdac8615360b6f3da04ba344",
+  "host": "codex",
+  "host_version": "0.180.0",
+  "needed": {
+    "lower": "0.177.0",
+    "lower_inclusive": true,
+    "upper": "1.0.0",
+    "upper_inclusive": false
+  },
+  "platform": "linux-x86_64-native",
+  "products": {
+    "critx-runners": {
+      "version": "0.2.0",
+      "sha256": "06c977c3fbd08293a2abc3dcbd696b4e00ca49ec67d95bbcc898e2113693cca4"
+    },
+    "python3": {
+      "version": "3.14.10",
+      "sha256": "d10625805fb092159dbce91d85befc8e79853f14dbc83b299aa6bf6d804dd55b"
+    },
+    "critx-workflow": {
+      "version": "0.2.0",
+      "sha256": "dde71039b9b2f1e421d9354ddf5c8c3d6fe7a8055b50d344c2b169cc95d4609a"
+    },
+    "critx-workflow-mcp": {
+      "version": "0.2.0",
+      "sha256": "ea33546f031e40ae4fa306c7a25e857f90af78dbd66d9100921b50a809018dd6"
+    }
+  },
+  "disabled": [],
+  "performed_by": {
+    "version probe": "host",
+    "stage hook": "harness",
+    "session": "not_observed",
+    "refusal display": "not_observed",
+    "list hooks": "host",
+    "post-tool-use-plan-binding": "harness",
+    "startup": "harness"
+  },
+  "os_release": "7.4.0-6-cachyos",
+  "unit_sha256": "b1343e780de6fbad83ecaa76f8e0584f28b00a84ee24709aa1488a6caf05b79a",
+  "harness_sha256": "62ec8eb5711a5bcd3ee740e54ce023077237a3141e8ddf334bd66fe0b8240e4e",
+  "catalog_sha256": "acb7bc1700b0a332234b8e048d136fd125f254014a46b298805a1cd62ea08c6a",
+  "result": "observed_with_harness",
+  "operation": "startup",
+  "target": "linux-x86_64-native",
+  "actor": "harness",
+  "detail": "calling client retrieved the current brief directly via Workflow MCP",
+  "cases": [
+    "codex-plan-binding"
+  ],
+  "observed_at": "2026-12-31T19:59:20.157409+00:00",
+  "catalog_checked": true
+}

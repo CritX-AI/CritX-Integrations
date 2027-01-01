@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { once } from "node:events";
-import { mkdtempSync, rmSync, watch, writeFileSync } from "node:fs";
+import { mkdtempSync, realpathSync, rmSync, watch, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -33,7 +33,7 @@ test("cancelling an in-flight Pi request closes the resident before its response
   skip: process.platform === "win32" && "Pi's native resident requires POSIX",
   timeout: 5000,
 }, async t => {
-  const home = mkdtempSync(join(tmpdir(), "pi-abort-"));
+  const home = realpathSync(mkdtempSync(join(tmpdir(), "pi-abort-")));
   const id = "fixture";
   const file = join(home, "session.jsonl");
   const binary = join(home, "critx-workflow");

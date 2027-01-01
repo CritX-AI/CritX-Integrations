@@ -6,16 +6,26 @@ import test from "node:test";
 import { editedPlan, planNotice } from "../extensions/plan.ts";
 import { mutation } from "../extensions/worktree.ts";
 
+function setEnv(t, values) {
+  for (const [key, value] of Object.entries(values)) {
+    const previous = process.env[key];
+    t.after(() => {
+      if (previous === undefined) delete process.env[key];
+      else process.env[key] = previous;
+    });
+    process.env[key] = value;
+  }
+}
+
 test("Pi accepts either workspace prefix and rejects links inside the root", {
   skip: !process.env.CRITX_QUALIFICATION_WORKFLOW && "requires Workflow host hooks",
 }, t => {
   const dir = realpathSync(mkdtempSync(join(tmpdir(), "pi-root-")));
-  const old = process.env;
-  t.after(() => { process.env = old; rmSync(dir, { recursive: true, force: true }); });
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
   const root = join(dir, "root"), alias = join(dir, "alias");
   mkdirSync(root);
   symlinkSync(root, alias, "junction");
-  process.env = { ...old, CRITX_HOOKS: "on", PATH: dirname(old.CRITX_QUALIFICATION_WORKFLOW) + delimiter + old.PATH };
+  setEnv(t, { CRITX_HOOKS: "on", PATH: dirname(process.env.CRITX_QUALIFICATION_WORKFLOW) + delimiter + process.env.PATH });
   const report = path => mutation({ toolName: "edit", input: { path } }, alias, false);
   report(join(alias, "first"));
   report(join(root, "second"));
@@ -25,16 +35,21 @@ test("Pi accepts either workspace prefix and rejects links inside the root", {
 });
 
 test("Pi checks only saved plans, strips runner prose and preserves the edit", async t => {
-  const dir = mkdtempSync(join(tmpdir(), "pi-plan-"));
-  const old = process.env;
+  const dir = realpathSync(mkdtempSync(join(tmpdir(), "pi-plan-")));
   const cwd = process.cwd();
-  t.after(() => { process.env = old; process.chdir(cwd); rmSync(dir, { recursive: true, force: true }); });
+  t.after(() => { process.chdir(cwd); rmSync(dir, { recursive: true, force: true }); });
   process.chdir(dir);
   const plan = JSON.stringify({ format: "critx.plan/1" });
   const path = "saved plan.json";
   writeFileSync(path, plan);
-  copyFileSync(process.execPath, process.platform === "win32" ? "critx-runners.exe" : "critx-runners");
-  process.env = { ...old, CRITX_HOOKS: "", PATH: ["", ".", "bin"].join(delimiter) };
+  if (process.platform === "win32") {
+    copyFileSync(process.execPath, "critx-runners.exe");
+  } else {
+    // Run `node check RECORD` in the fixture directory without relocating Node on macOS.
+    const node = process.execPath.replaceAll("'", "'\\''");
+    writeFileSync("critx-runners", `#!/bin/sh\nexec '${node}' "$@"\n`, { mode: 0o755 });
+  }
+  setEnv(t, { CRITX_HOOKS: "", PATH: ["", ".", "bin"].join(delimiter) });
   assert.match((await planNotice(path, dir, true)).text, /absolute PATH/);
   process.env.PATH += delimiter + dir;
   writeFileSync("check", `require("node:assert/strict").deepEqual(process.argv.slice(2), [${JSON.stringify(join(dir, path))}]);
