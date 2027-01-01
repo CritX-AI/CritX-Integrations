@@ -6,8 +6,8 @@
     "subject": "Foundation 0.4.0 workspace orientation, assigned writes, affected checks, memory isolation, delegation, offline ADD examination and operation-specific evidence across seven integrations",
     "root_goal": "G1",
     "revision": {
-      "number": 32,
-      "predecessor_sha256": "sha256:bc9637303c6269e7462851bb1b814a98563c2d366e9e700c996ff0acebf3bb7c"
+      "number": 33,
+      "predecessor_sha256": "sha256:9bd576d614671d95ab5c2570a8be3cb4537db98c44ef26cc7cf3a7d4558833ae"
     },
     "modules": []
   },
@@ -238,126 +238,18 @@
     {
       "id": "C3",
       "kind": "context",
-      "statement": "The 26 Linux x86_64 receipts from December 31, 2026, and January 1, 2027, match the current unit, harness and catalog digests. They record startup and brief inspection by Pi and OMP, affected preview by OMP and status and brief inspection by Herdr. The harness performed the other 19 operations. Receipts identify host versions and applicable product binaries. Test sources and optional model probes confer no host credit. Native write prevention, post-edit delivery, Herdr event delivery, live compaction and Claude Code strict MCP session loading remain unobserved. No current host claim covers macOS, Windows or WSL2.",
+      "statement": "All 48 receipts match the current unit, harness and catalog digests. The 26 Linux x86_64 receipts date from December 31, 2026, and January 1, 2027. The 22 macOS arm64 receipts date from January 1, 2027. On each platform, Pi and OMP displayed the startup snapshot and returned it on brief inspection. OMP also previewed affected checks. Herdr displayed the bound workspace and reported unknown status for affected checks. The harness performed 19 operations on Linux and 15 on macOS, including all declared operations for Antigravity, Codex and Vibe. The four Claude Code observations were harness calls on Linux only. Native write prevention, post-edit delivery, Herdr event delivery, live compaction and Claude Code strict MCP session loading remain unobserved. No receipts cover Windows or WSL2.",
       "status": "supported",
       "undeveloped": false,
       "uninstantiated": false,
       "cites": [
         {
-          "path": "delegation/README.md",
-          "sha256": "sha256:d3bb3e20547ad9844c12d46ce93d29508424c5c0d78a00f5e03c53f8013852c4"
-        },
-        {
-          "path": "docs/integration-testing.md",
-          "sha256": "sha256:cb0712a25af4822f5a58d1024a1057537dbbe36da2cf0a6a2289e04f1b8cd10f"
-        },
-        {
           "path": "docs/harness-matrix.md",
-          "sha256": "sha256:ae66f1fb7489faa53b655b2dcbcc54db328ea0c202dd0bd499ab3b7c29434b96"
+          "sha256": "sha256:f660a251cd97da5c918f625f55be1d4718ec453af475421df50549a8cd5a4ffe"
         },
         {
           "path": "COMPATIBILITY.md",
-          "sha256": "sha256:34481bec633945e85ebf3778486d787f9e68ae02c27b9eb61fbb7a00f15a9ccc"
-        },
-        {
-          "path": "ci/render-compat",
-          "sha256": "sha256:c959596a4fb0861900812a40d8c95a8b84eb32575a96807dd3561c24a9e9c69a"
-        },
-        {
-          "path": "ci/affected",
-          "sha256": "sha256:e75cf2ea082caa492244f3f6e207dcaba57c8dd5912169b877e420c7662017f7"
-        },
-        {
-          "path": "plugins/omp/compat.json",
-          "sha256": "sha256:d2fce2d33787e5aade638be49d88b68978157fc45e3af55e9856a8c9c7b1b4ec"
-        },
-        {
-          "path": "plugins/omp/extensions/critx-context.ts",
-          "sha256": "sha256:c90c4a59475818815910b85a36c42a2596fbd0aca99fd91bef15a652e2022c54"
-        },
-        {
-          "path": "plugins/omp/fixtures/omp-outgoing-context.ts",
-          "sha256": "sha256:24a88d54001f798b6a2a6e22a8b70ffb692e24a785d354e3c897d46f943335ab"
-        },
-        {
-          "path": "plugins/pi/compat.json",
-          "sha256": "sha256:4de892e4369c8542c6e1e7da6a7de580039e60f00a3a5be619915d3065c8d1a0"
-        },
-        {
-          "path": "plugins/pi/extensions/critx-context.ts",
-          "sha256": "sha256:201808ee7536d596012f63b0c83a55a7aaef23aa47cabae11c48413ef9a5c756"
-        },
-        {
-          "path": "plugins/pi/index.js",
-          "sha256": "sha256:5646dcd66a7cab6883f3ab98127fe36daf21c0d1e1151ccb10e82f13a12c585f"
-        },
-        {
-          "path": "plugins/pi/package.json",
-          "sha256": "sha256:f20a9e4fe685cab423074b9722ccadb13ee74a71b7333e41b8d840d7d3ac2d04"
-        },
-        {
-          "path": "plugins/pi/tests/live.test.mjs",
-          "sha256": "sha256:e7ec3ccf0f174365b13bd1a40c7a6332102af96a1071ce0ec396e93b96a4526c"
-        },
-        {
-          "path": "plugins/pi/tests/exercise.ts",
-          "sha256": "sha256:9d9aaa240d951d25e7b2d6cbf0f70cfa2664d1e5c7731b7767dbf10675099183"
-        },
-        {
-          "path": "plugins/pi/tests/inspect.ts",
-          "sha256": "sha256:a7d144f501f197d54b339a2cf746965bfb35610f3a835fa4bcba60639cac8477"
-        },
-        {
-          "path": "plugins/pi/tsconfig.json",
-          "sha256": "sha256:c9e5b1633ebebe242fd5201b909ce2e5ff36811a436bf1babe4e398ad6934db3"
-        },
-        {
-          "path": ".github/workflows/ci.yml",
-          "sha256": "sha256:d84e5e88048fa0e66cbf33467e6c20fb8429507504cf711feb49e856564386b9"
-        },
-        {
-          "path": "MAINTAINERS.md",
-          "sha256": "sha256:8e7cf6c37abaf834b44b60575fb3b61076cce2419910e468ad691187260b9590"
-        },
-        {
-          "path": "qualification/compat.schema.json",
-          "sha256": "sha256:b85e931acd9c40a6fc828c24d8da58714c808de9c3b50b0d9a5b1a35cd99673d"
-        },
-        {
-          "path": "qualification/table.md.tmpl",
-          "sha256": "sha256:634dd2c45d7b3f95dc4fb32ef123c108eeba385eb2c277b7d807a53b254e4572"
-        },
-        {
-          "path": "qualification/test_isolation.py",
-          "sha256": "sha256:4da45eb1be054516d2da2102b07519367cc637619de02d2d19a8edbb21422155"
-        },
-        {
-          "path": "qualification/test_live_harnesses.py",
-          "sha256": "sha256:5dbc227fa43fb065346f24a5b519e76abe6949b7bbdab1ad55deba9fadf99480"
-        },
-        {
-          "path": "qualification/README.md",
-          "sha256": "sha256:fdd51a6fa9f9ccd42e9c73416d88285a23ac8e168e981a8d02bbca1196a4753f"
-        },
-        {
-          "path": "ci/cert_gate.py",
-          "sha256": "sha256:c4c038479faf2c7722ba6884696c63dfc2e6cff9e93d73f751fb6599baa6c030"
-        },
-        {
-          "path": "critx-guidelines.lock",
-          "sha256": "sha256:3dd1241d8cb4ebcc42f1966f401bcc58ed2589455fa2a08b5e47dc1254961af7"
-        },
-        {
-          "path": "qualification/windows_job.py",
-          "sha256": "sha256:9a08cbf0d78583bb9b2cb64e41df6c3dd3f7be43d9f244eafd4c3f6d743d026a"
-        },
-        {
-          "path": "qualification/live_harnesses.py",
-          "sha256": "sha256:f48d390b1b02913deacadf9ac9e670a36c3d8ea4f3a9b4ba285e20597a87c88d"
-        },
-        {
-          "path": "qualification/cli.py",
-          "sha256": "sha256:25ce83eb0891203745933546a2d28c9f6f80285922754fa1f8b6dfbb5048b67f"
+          "sha256": "sha256:5401331fda56f73664a7eadcdc94ab5cdd5f2aa4c5ac736a0ce413edc035d96d"
         },
         {
           "path": "qualification/receipts/plugins-agy-agy-affected_checks-2027-01-01T005746.439896-0000.json",
@@ -462,6 +354,212 @@
         {
           "path": "qualification/receipts/plugins-vibe-vibe-startup-2026-12-31T195924.813330-0000.json",
           "sha256": "sha256:bd0df15e183ac32e2d4aefc0903898fb9d62d82a017b14026bf6bd22cc137a27"
+        },
+        {
+          "path": "qualification/receipts/plugins-agy-agy-affected_checks-2027-01-01T125139.124025-0000.json",
+          "sha256": "sha256:07c15561e09948366d232455a616b7dd9cfb5f9a814ad025fa31fc077bf14eed"
+        },
+        {
+          "path": "qualification/receipts/plugins-agy-agy-inspection-2027-01-01T125139.124176-0000.json",
+          "sha256": "sha256:7824b11fd72672d54d81140e7870798b20ccda4b26b4bfcb5a305941896305ea"
+        },
+        {
+          "path": "qualification/receipts/plugins-agy-agy-startup-2027-01-01T125139.123619-0000.json",
+          "sha256": "sha256:8b0ea4d5d6b49d4a7780967a19d614de2c3f1e71f53fa41af4f98d8c5303b6aa"
+        },
+        {
+          "path": "qualification/receipts/plugins-agy-agy-write_prevention-2027-01-01T125139.124328-0000.json",
+          "sha256": "sha256:ca405fd42491ad0f66f9932b7256d5f6db29edc2b89129242413da32c95d172b"
+        },
+        {
+          "path": "qualification/receipts/plugins-codex-codex-affected_checks-2027-01-01T125139.974053-0000.json",
+          "sha256": "sha256:81335e203f55edcf249e875a8fb8c1ffb045207b4155670a6933d09a378e7d6d"
+        },
+        {
+          "path": "qualification/receipts/plugins-codex-codex-inspection-2027-01-01T125139.974214-0000.json",
+          "sha256": "sha256:c936458e4fb5a51279a4f1e883b2d32138f783ad9b75aa7d04742b385c4072c7"
+        },
+        {
+          "path": "qualification/receipts/plugins-codex-codex-startup-2027-01-01T125139.973625-0000.json",
+          "sha256": "sha256:6c281b68ed2c76e21a8a7936d924ae7bfae45c69fa632aafc73ed146de46e45f"
+        },
+        {
+          "path": "qualification/receipts/plugins-codex-codex-write_prevention-2027-01-01T125139.974356-0000.json",
+          "sha256": "sha256:614761dbca7cf74775d0813489a086c8c98aaca4d736997d51504261c7e547a0"
+        },
+        {
+          "path": "qualification/receipts/plugins-herdr-herdr-affected_checks-2027-01-01T125141.242827-0000.json",
+          "sha256": "sha256:34b5484f297bb3350c514eb393ed2ece914f74b902e4256613a17b73d8a6bb7a"
+        },
+        {
+          "path": "qualification/receipts/plugins-herdr-herdr-inspection-2027-01-01T125141.243941-0000.json",
+          "sha256": "sha256:da07351d8d8b4c6a0244f04ac8bca7ada0cfd311e9a33e5e0c6b2b66608d2b94"
+        },
+        {
+          "path": "qualification/receipts/plugins-herdr-herdr-startup-2027-01-01T125141.240296-0000.json",
+          "sha256": "sha256:6ca9062c0a702a54bb243e40ac0386624a8f6f41c5d4a7127defdc9ecd0d4b08"
+        },
+        {
+          "path": "qualification/receipts/plugins-omp-omp-affected_checks-2027-01-01T125239.774179-0000.json",
+          "sha256": "sha256:520db9fee6c4a2dd93c5e477f1954fb473991c790fc8e71a585572d068b5ca7f"
+        },
+        {
+          "path": "qualification/receipts/plugins-omp-omp-inspection-2027-01-01T125239.774316-0000.json",
+          "sha256": "sha256:81d893580a35f85dc5221f5985b3435fb29904ae6e54b0bac3a33c6f85326050"
+        },
+        {
+          "path": "qualification/receipts/plugins-omp-omp-startup-2027-01-01T125239.773570-0000.json",
+          "sha256": "sha256:b917804d8d07a91e8f6914fbcf4ea47e0b8eed547248ac7254051b11dc4fc2c3"
+        },
+        {
+          "path": "qualification/receipts/plugins-omp-omp-write_prevention-2027-01-01T125239.774430-0000.json",
+          "sha256": "sha256:96ef26e81063e305bb725243bf502b00ba67955628f7e9959060910be133803b"
+        },
+        {
+          "path": "qualification/receipts/plugins-pi-pi-affected_checks-2027-01-01T125144.330254-0000.json",
+          "sha256": "sha256:adb574cbe86d9959db674e9d37778079190818f0b9cd68837f353ef94466e758"
+        },
+        {
+          "path": "qualification/receipts/plugins-pi-pi-inspection-2027-01-01T125144.330418-0000.json",
+          "sha256": "sha256:dd26ce7fc3c9ff5218337b2a66c5adfe748adf341bc80d77997b1dfe3e8862d3"
+        },
+        {
+          "path": "qualification/receipts/plugins-pi-pi-startup-2027-01-01T125144.329801-0000.json",
+          "sha256": "sha256:21a73e9d749de1d37fc509f6808235fb503770547a112fa33bfd5bb8e21f308e"
+        },
+        {
+          "path": "qualification/receipts/plugins-pi-pi-write_prevention-2027-01-01T125144.330566-0000.json",
+          "sha256": "sha256:9a593df5edd8651d711f24784447add9510076a93605752e910f2be3ba61b7d5"
+        },
+        {
+          "path": "qualification/receipts/plugins-vibe-vibe-affected_checks-2027-01-01T125148.807154-0000.json",
+          "sha256": "sha256:9ad2778810733f08efd053d71a3ebaa4a1a959a0fc297a42860f12f46112b4ea"
+        },
+        {
+          "path": "qualification/receipts/plugins-vibe-vibe-inspection-2027-01-01T125148.807305-0000.json",
+          "sha256": "sha256:3099d56454de4374c6a9b8478c6cd80e81da2157e257b856fdbde4b6f4ab72e6"
+        },
+        {
+          "path": "qualification/receipts/plugins-vibe-vibe-startup-2027-01-01T125148.806759-0000.json",
+          "sha256": "sha256:d5d88d3773ee11925855fae803bdde0734c7b5d2ee9de16cc4f963c01dac8b76"
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "kind": "context",
+      "statement": "The runner catalog selects the entry point for each unit. The harness exercises the declared operations in disposable profiles and records the actor, target, host version and applicable product binaries. Only a matching receipt with the host as actor establishes a native operation. Test sources and optional model probes confer no host credit.",
+      "status": "supported",
+      "undeveloped": false,
+      "uninstantiated": false,
+      "cites": [
+        {
+          "path": "delegation/README.md",
+          "sha256": "sha256:d3bb3e20547ad9844c12d46ce93d29508424c5c0d78a00f5e03c53f8013852c4"
+        },
+        {
+          "path": "docs/integration-testing.md",
+          "sha256": "sha256:cb0712a25af4822f5a58d1024a1057537dbbe36da2cf0a6a2289e04f1b8cd10f"
+        },
+        {
+          "path": "ci/render-compat",
+          "sha256": "sha256:c959596a4fb0861900812a40d8c95a8b84eb32575a96807dd3561c24a9e9c69a"
+        },
+        {
+          "path": "ci/affected",
+          "sha256": "sha256:e75cf2ea082caa492244f3f6e207dcaba57c8dd5912169b877e420c7662017f7"
+        },
+        {
+          "path": "plugins/omp/compat.json",
+          "sha256": "sha256:d2fce2d33787e5aade638be49d88b68978157fc45e3af55e9856a8c9c7b1b4ec"
+        },
+        {
+          "path": "plugins/omp/extensions/critx-context.ts",
+          "sha256": "sha256:c90c4a59475818815910b85a36c42a2596fbd0aca99fd91bef15a652e2022c54"
+        },
+        {
+          "path": "plugins/omp/fixtures/omp-outgoing-context.ts",
+          "sha256": "sha256:24a88d54001f798b6a2a6e22a8b70ffb692e24a785d354e3c897d46f943335ab"
+        },
+        {
+          "path": "plugins/pi/compat.json",
+          "sha256": "sha256:4de892e4369c8542c6e1e7da6a7de580039e60f00a3a5be619915d3065c8d1a0"
+        },
+        {
+          "path": "plugins/pi/extensions/critx-context.ts",
+          "sha256": "sha256:201808ee7536d596012f63b0c83a55a7aaef23aa47cabae11c48413ef9a5c756"
+        },
+        {
+          "path": "plugins/pi/index.js",
+          "sha256": "sha256:5646dcd66a7cab6883f3ab98127fe36daf21c0d1e1151ccb10e82f13a12c585f"
+        },
+        {
+          "path": "plugins/pi/package.json",
+          "sha256": "sha256:f20a9e4fe685cab423074b9722ccadb13ee74a71b7333e41b8d840d7d3ac2d04"
+        },
+        {
+          "path": "plugins/pi/tests/live.test.mjs",
+          "sha256": "sha256:e7ec3ccf0f174365b13bd1a40c7a6332102af96a1071ce0ec396e93b96a4526c"
+        },
+        {
+          "path": "plugins/pi/tests/exercise.ts",
+          "sha256": "sha256:9d9aaa240d951d25e7b2d6cbf0f70cfa2664d1e5c7731b7767dbf10675099183"
+        },
+        {
+          "path": "plugins/pi/tests/inspect.ts",
+          "sha256": "sha256:a7d144f501f197d54b339a2cf746965bfb35610f3a835fa4bcba60639cac8477"
+        },
+        {
+          "path": "plugins/pi/tsconfig.json",
+          "sha256": "sha256:c9e5b1633ebebe242fd5201b909ce2e5ff36811a436bf1babe4e398ad6934db3"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "sha256": "sha256:d84e5e88048fa0e66cbf33467e6c20fb8429507504cf711feb49e856564386b9"
+        },
+        {
+          "path": "MAINTAINERS.md",
+          "sha256": "sha256:8e7cf6c37abaf834b44b60575fb3b61076cce2419910e468ad691187260b9590"
+        },
+        {
+          "path": "qualification/compat.schema.json",
+          "sha256": "sha256:b85e931acd9c40a6fc828c24d8da58714c808de9c3b50b0d9a5b1a35cd99673d"
+        },
+        {
+          "path": "qualification/table.md.tmpl",
+          "sha256": "sha256:634dd2c45d7b3f95dc4fb32ef123c108eeba385eb2c277b7d807a53b254e4572"
+        },
+        {
+          "path": "qualification/test_isolation.py",
+          "sha256": "sha256:4da45eb1be054516d2da2102b07519367cc637619de02d2d19a8edbb21422155"
+        },
+        {
+          "path": "qualification/test_live_harnesses.py",
+          "sha256": "sha256:5dbc227fa43fb065346f24a5b519e76abe6949b7bbdab1ad55deba9fadf99480"
+        },
+        {
+          "path": "qualification/README.md",
+          "sha256": "sha256:fdd51a6fa9f9ccd42e9c73416d88285a23ac8e168e981a8d02bbca1196a4753f"
+        },
+        {
+          "path": "ci/cert_gate.py",
+          "sha256": "sha256:c4c038479faf2c7722ba6884696c63dfc2e6cff9e93d73f751fb6599baa6c030"
+        },
+        {
+          "path": "critx-guidelines.lock",
+          "sha256": "sha256:3dd1241d8cb4ebcc42f1966f401bcc58ed2589455fa2a08b5e47dc1254961af7"
+        },
+        {
+          "path": "qualification/windows_job.py",
+          "sha256": "sha256:9a08cbf0d78583bb9b2cb64e41df6c3dd3f7be43d9f244eafd4c3f6d743d026a"
+        },
+        {
+          "path": "qualification/live_harnesses.py",
+          "sha256": "sha256:f48d390b1b02913deacadf9ac9e670a36c3d8ea4f3a9b4ba285e20597a87c88d"
+        },
+        {
+          "path": "qualification/cli.py",
+          "sha256": "sha256:25ce83eb0891203745933546a2d28c9f6f80285922754fa1f8b6dfbb5048b67f"
         }
       ]
     },
@@ -1482,6 +1580,12 @@
       "kind": "supported_by",
       "from": "G6",
       "to": "Sn40"
+    },
+    {
+      "id": "L-G7-C4",
+      "kind": "in_context_of",
+      "from": "G7",
+      "to": "C4"
     },
     {
       "id": "L-17",

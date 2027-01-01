@@ -1,6 +1,6 @@
 # Harness features and platform verification
 
-Use MCP for tools a model calls on demand. Add a host plugin when an edit, outgoing message or pane must trigger work in that host. The [committed receipts](../qualification/receipts/) distinguish current host operations from earlier observations.
+Use MCP for tools a model calls on demand. Add a host plugin when an edit, outgoing message or pane must trigger work in that host. The [committed receipts](../qualification/receipts/) identify which operations the host performed and which the harness invoked directly.
 
 ## Feature support in CritX Integrations 0.2.0
 
@@ -30,27 +30,29 @@ Each guide covers installation and verification for plugin version 0.2.0. The pa
 
 ## Platform verification by operation
 
-The [Linux x86_64 receipts](../COMPATIBILITY.md#receipts-by-operation) from December 31, 2026, and January 1, 2027, record seven host operations and 19 direct harness calls. This matrix summarizes current **host** observations.
+The [48 current receipts](../COMPATIBILITY.md#receipts-by-operation) record the same seven host-verified operations on Linux x86_64 and macOS arm64. Direct harness calls account for 19 of the 26 Linux receipts and 15 of the 22 macOS receipts. The four Claude Code receipts cover Linux only.
 
-The Herdr affected check reads unknown status. OMP previews an incremental selection. Neither executes a check.
+Herdr displayed an unknown check status in the brief pane. OMP previewed an incremental selection. Neither host dispatched checks.
 
 | Operation | Linux x86_64 | macOS arm64 | Windows x86_64 and arm64 | Linux x86_64 (WSL2) |
 | --- | --- | --- | --- | --- |
 | `mcp/add/` server registration | Unobserved | Unobserved | Unobserved | Unobserved |
 | `mcp/` archive handoff | Unobserved | Unobserved | Unobserved | Unobserved |
 | `delegation/` role selection | Unobserved | Unobserved | Unobserved | Unobserved |
-| Pi 1.12.0 | Startup and brief inspection | Unobserved | Unobserved | Unobserved |
-| OMP 19.8.15 | Startup, brief inspection and affected preview | Unobserved | Unobserved | Unobserved |
-| Herdr 0.9.5 | Workspace inspection and affected status | Unobserved | Unobserved | Unobserved |
-| Antigravity, Claude Code, Codex and Vibe | Unobserved | Unobserved | Unobserved | Unobserved |
-| Write prevention in all five editors | Unobserved | Unobserved | Unobserved | Unobserved |
+| Pi 1.12.0 startup and brief inspection | Host-verified | Host-verified | Unobserved | Unobserved |
+| OMP startup, brief inspection and affected preview | Host-verified (19.8.15) | Host-verified (19.8.14) | Unobserved | Unobserved |
+| Herdr 0.9.5 workspace inspection and affected status | Host-verified | Host-verified | Unobserved | Unobserved |
+| Pi affected checks and Herdr startup | Harness-invoked | Harness-invoked | Unobserved | Unobserved |
+| Antigravity, Codex and Vibe startup, affected checks and inspection | Harness-invoked | Harness-invoked | Unobserved | Unobserved |
+| Antigravity, Codex, OMP and Pi write guards | Harness-invoked | Harness-invoked | Unobserved | Unobserved |
+| Claude Code startup, affected checks, inspection and write guard | Harness-invoked | Unobserved | Unobserved | Unobserved |
+| Native write prevention in all five editors | Unobserved | Unobserved | Unobserved | Unobserved |
 
-- **Host-verified (current unit)** requires the host actor, the named operation, the target and matching unit, harness and catalog digests. Listing commands says nothing about model turns or archive retrieval.
-- **Harness-invoked** covers installation or resolution followed by a direct harness call. Antigravity and Claude installed their plugins. The harness delivered fixture edits. For Codex, it queries the app server before invoking the command directly. For Vibe it used the resolver and started the server. Live session delivery remains unobserved.
-- **Historical / earlier unit bytes** applies even when the version string is unchanged. The unit digest includes guides, so the macOS OMP receipt predates the LCM guide changes. Older receipts without step actors cannot establish who performed the operation.
+- **Host-verified (current unit)** requires the host actor, the named operation, the target and matching unit, harness and catalog digests. Pi and OMP returned the same snapshot at startup and on brief inspection without a model turn.
+- **Harness-invoked** identifies a direct call to a hook, adapter or server. Antigravity and Claude Code installed their plugins, and Codex listed its hooks. The harness supplied the edit events, called Herdr's installed `worktree.created` command and retrieved briefs through Workflow MCP for Codex and Vibe. The Vibe inspection used its resolver and started the review server.
 - **Unobserved / `not_run`** gives no host credit. Windows [profile redirection and Job Objects](integration-testing.md#isolate-host-processes) cover x86_64 and arm64 in the harness. No Windows or WSL2 receipts are committed. The [MCP and delegation tests](integration-testing.md#assurance-driven-design-and-lossless-context) do not produce host receipts.
 
-Full release qualification requires a host observation with matching `unit_sha256`, `harness_sha256` and `catalog_sha256`. No host receipt establishes native write prevention or live delivery of a post-edit notification.
+On macOS 27.3, OMP used a physical workspace path because Workflow rejected the `/tmp` symlink. Herdr used a short profile path to fit both Unix socket names. Native write prevention and live delivery of post-edit notifications remain unobserved on every platform.
 
 ## Operations that require the host
 
