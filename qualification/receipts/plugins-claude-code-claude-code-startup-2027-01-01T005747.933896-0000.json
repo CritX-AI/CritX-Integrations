@@ -1,0 +1,60 @@
+{
+  "unit": "plugins/claude-code",
+  "version": "0.2.0",
+  "declaration_sha256": "f616328029ad2ccf3c87972580580afd79a971f878be21de59f3c723ad15ebe8",
+  "host": "claude-code",
+  "host_version": "2.1.358",
+  "needed": {
+    "lower": "2.1.304",
+    "lower_inclusive": true,
+    "upper": "2.2.0",
+    "upper_inclusive": false
+  },
+  "platform": "linux-x86_64-native",
+  "products": {
+    "critx-runners": {
+      "version": "0.2.0",
+      "sha256": "06c977c3fbd08293a2abc3dcbd696b4e00ca49ec67d95bbcc898e2113693cca4"
+    },
+    "node": {
+      "version": "26.15.1",
+      "sha256": "6ed25b3b5f44fc7cc4802bd4e71535b0a55a0b693f4d60c7f134b0ee06042a33"
+    },
+    "critx-workflow": {
+      "version": "0.2.0",
+      "sha256": "dde71039b9b2f1e421d9354ddf5c8c3d6fe7a8055b50d344c2b169cc95d4609a"
+    }
+  },
+  "disabled": [],
+  "performed_by": {
+    "version probe": "host",
+    "stage marketplace": "harness",
+    "session": "not_observed",
+    "PostToolUse": "harness",
+    "refusal display": "not_observed",
+    "list plugins": "host",
+    "validate marketplace": "host",
+    "add marketplace": "host",
+    "install plugin": "host",
+    "list enabled plugin": "host",
+    "check PreCompact registration": "harness",
+    "check installed hook registration": "harness",
+    "stage fixture Edit event": "harness",
+    "observe binding refusal from hook": "harness",
+    "startup": "harness"
+  },
+  "os_release": "7.4.0-6-cachyos",
+  "unit_sha256": "0a5ad7f1e12b6cc7e1a58c19963cc2b85a8936e02646db5bcbc93223b50e0d9f",
+  "harness_sha256": "62ec8eb5711a5bcd3ee740e54ce023077237a3141e8ddf334bd66fe0b8240e4e",
+  "catalog_sha256": "acb7bc1700b0a332234b8e048d136fd125f254014a46b298805a1cd62ea08c6a",
+  "result": "observed_with_harness",
+  "operation": "startup",
+  "target": "linux-x86_64-native",
+  "actor": "harness",
+  "detail": "installed SessionStart command replaced a stale snapshot with a digest and retrieval handle",
+  "cases": [
+    "claude-plan-binding"
+  ],
+  "observed_at": "2027-01-01T00:57:47.933896+00:00",
+  "catalog_checked": true
+}
