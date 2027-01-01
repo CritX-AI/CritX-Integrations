@@ -3,9 +3,15 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs'), path = require('node:path'), os = require('node:os');
 const {spawnSync} = require('node:child_process');
 const root = path.resolve(__dirname, '../fixtures/wrong-binding');
+
+function tempDir(t, prefix) {
+  const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), prefix)));
+  t.after(() => fs.rmSync(dir, {recursive:true, force:true}));
+  return dir;
+}
+
 test('registered PostToolUse plan check', async t => {
-  const bin = fs.mkdtempSync(path.join(os.tmpdir(),'runner-'));
-  t.after(() => fs.rmSync(bin,{recursive:true,force:true}));
+  const bin = tempDir(t, 'runner-');
   const plugin = path.resolve(__dirname,'../plugins/critx-hephaestus');
   const command = require(path.join(plugin,'hooks/hooks.json')).hooks.PostToolUse[0].hooks[0].command;
   const match = /^node "\$\{CLAUDE_PLUGIN_ROOT\}\/([^"]+)"$/.exec(command);
@@ -16,7 +22,7 @@ test('registered PostToolUse plan check', async t => {
   function run(file, input = event(file), extraEnv = {}) {
     return spawnSync(process.execPath, [path.join(plugin, match[1])], {
       cwd: bin, encoding: 'utf8', input,
-      env: {SystemRoot: process.env.SystemRoot, PATH: bin, TEST_NODE: process.execPath, ...extraEnv},
+      env: {SystemRoot: process.env.SystemRoot, PATH: bin, ...extraEnv},
     });
   }
   // Node stands in for the native executable: `check RECORD` runs this fixture script.
@@ -64,7 +70,8 @@ test('registered PostToolUse plan check', async t => {
       fs.copyFileSync(process.execPath, path.join(bin, 'critx-runners.exe'));
     } else {
       // Run `node check RECORD` in the fixture directory without relocating Node on macOS.
-      fs.writeFileSync(path.join(bin, 'critx-runners'), '#!/bin/sh\nexec "$TEST_NODE" "$@"\n', {mode: 0o755});
+      const node = process.execPath.replaceAll("'", "'\\''");
+      fs.writeFileSync(path.join(bin, 'critx-runners'), `#!/bin/sh\nexec '${node}' "$@"\n`, {mode: 0o755});
     }
     stub(`require('node:assert/strict').deepEqual(process.argv.slice(2),[${JSON.stringify(plan)}]);
 console.log('{"violations":[{"key":"repo/src/lib.rs","pointer":"/scope/subjects/0"}]}');
@@ -91,8 +98,7 @@ process.exitCode=1;`);
     });
   }
   await t.test('CRITX_HOOKS=off skips checks immediately and is case-sensitive', () => {
-    const emptyBin = fs.mkdtempSync(path.join(os.tmpdir(), 'empty-bin-'));
-    t.after(() => fs.rmSync(emptyBin, {recursive:true, force:true}));
+    const emptyBin = tempDir(t, 'empty-bin-');
     const off = spawnSync(process.execPath, [path.join(plugin, match[1])], {
       cwd: bin,
       env: {SystemRoot: process.env.SystemRoot, PATH: emptyBin, CRITX_HOOKS: 'off'},
@@ -173,8 +179,7 @@ const nativeWorkflow = {
 };
 
 function compactFixture(t) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'claude-archive-'));
-  t.after(() => fs.rmSync(dir, {recursive:true, force:true}));
+  const dir = tempDir(t, 'claude-archive-');
   const command = require(path.join(hooks, 'hooks.json')).hooks.PreCompact[0].hooks[0].command;
   assert.equal(command, 'node "${CLAUDE_PLUGIN_ROOT}/hooks/pre-compact.cjs"');
   const file = path.join(dir, 'fixture.jsonl');
@@ -221,8 +226,7 @@ test('PreCompact matches Workflow capture for numbers outside the i64 and u64 ra
 });
 
 test('malformed PreCompact input cannot initialize an archive', t => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'claude-refuse-'));
-  t.after(() => fs.rmSync(dir, {recursive:true, force:true}));
+  const dir = tempDir(t, 'claude-refuse-');
   const {preserve} = require(compact);
   for (const event of [{messages:[]}, {messages:Array(10001).fill({})}, {session_id:'../foreign'}, {transcript_path:'/missing'}]) {
     assert.throws(() => preserve({hook_event_name:'PreCompact', session_id:'example', ...event}, dir, process.execPath));
@@ -233,8 +237,7 @@ test('malformed PreCompact input cannot initialize an archive', t => {
 test('SessionStart removes prose and defers only the matching managed events', {
   skip: !process.env.CRITX_QUALIFICATION_WORKFLOW && 'requires Workflow host hooks',
 }, t => {
-  const cwd = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'claude-start-')));
-  t.after(() => fs.rmSync(cwd, {recursive:true, force:true}));
+  const cwd = tempDir(t, 'claude-start-');
   const binary = process.env.CRITX_QUALIFICATION_WORKFLOW;
   const env = {PATH:path.dirname(binary) + path.delimiter + process.env.PATH, HOME:cwd};
   function start(extra) {
@@ -260,8 +263,7 @@ test('SessionStart removes prose and defers only the matching managed events', {
 });
 
 test('PreCompact rejects a consistent capture of different input and a substituted archive', t => {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'claude-substitution-'));
-  t.after(() => fs.rmSync(dir, {recursive:true, force:true}));
+  const dir = tempDir(t, 'claude-substitution-');
   const {preserve} = require(compact);
   const event = {hook_event_name:'PreCompact', session_id:'fixture', messages:[{role:'user', content:'A'}]};
   let nonce = 'a'.repeat(64), content = 'A', calls = 0;
@@ -299,8 +301,7 @@ test('Windows path rebasing inherits the long name and drive case of the root', 
 test('PostToolUse handles the managed input limit, aliases and combined diagnostics', {
   skip: !process.env.CRITX_QUALIFICATION_WORKFLOW && 'requires Workflow host hooks',
 }, t => {
-  const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'claude-write-')));
-  t.after(() => fs.rmSync(dir, {recursive:true, force:true}));
+  const dir = tempDir(t, 'claude-write-');
   const cwd = path.join(dir,'project');
   fs.mkdirSync(path.join(cwd,'.claude'), {recursive:true});
   const binary = process.env.CRITX_QUALIFICATION_WORKFLOW;

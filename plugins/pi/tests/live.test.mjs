@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, realpathSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, delimiter } from "node:path";
 import test from "node:test";
@@ -12,7 +12,7 @@ const inspect = join(unit, "tests/inspect.ts");
 const workflow = process.env.CRITX_QUALIFICATION_WORKFLOW;
 
 function profile(t) {
-  const home = mkdtempSync(join(tmpdir(), "pi-test-"));
+  const home = realpathSync(mkdtempSync(join(tmpdir(), "pi-test-")));
   t.after(() => rmSync(home, { recursive: true, force: true }));
   const agent = join(home, "agent");
   const cwd = join(home, "project");
