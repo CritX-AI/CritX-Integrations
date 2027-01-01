@@ -6,8 +6,8 @@
     "subject": "Foundation 0.4.0 workspace orientation, assigned writes, affected checks, memory isolation, delegation, offline ADD examination and operation-specific evidence across seven integrations",
     "root_goal": "G1",
     "revision": {
-      "number": 31,
-      "predecessor_sha256": "sha256:f63847ce7c68044d1b589ce65d51bfce07effd86fb384d47fe514e8e026685ba"
+      "number": 32,
+      "predecessor_sha256": "sha256:bc9637303c6269e7462851bb1b814a98563c2d366e9e700c996ff0acebf3bb7c"
     },
     "modules": []
   },
@@ -1073,7 +1073,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "mcp/tests/test_handoff.py",
-        "sha256": "sha256:1a16434d95c488f0dcc141f954cea3e43bbe91a6bf759e37d251fca7baccb5d1",
+        "sha256": "sha256:fb6e40bd69a0935f6d2a2c09dc86a2e714e7e3e2da012098f1e1346bac3e9644",
         "kind": "design",
         "dimension": "evidence_linked",
         "class": "design_record"
@@ -1088,7 +1088,7 @@
       "uninstantiated": false,
       "evidence": {
         "path": "mcp/tests/test_handoff.py",
-        "sha256": "sha256:1a16434d95c488f0dcc141f954cea3e43bbe91a6bf759e37d251fca7baccb5d1",
+        "sha256": "sha256:fb6e40bd69a0935f6d2a2c09dc86a2e714e7e3e2da012098f1e1346bac3e9644",
         "kind": "design",
         "dimension": "evidence_linked",
         "class": "design_record"
