@@ -1,0 +1,58 @@
+{
+  "unit": "plugins/agy",
+  "version": "0.2.0",
+  "declaration_sha256": "f0ed475716c76dd884101dc3a529c0ad80dcaa55659a0e704c24ec3a3170ab51",
+  "host": "agy",
+  "host_version": "1.6.4",
+  "needed": {
+    "lower": "1.5.0",
+    "lower_inclusive": true,
+    "upper": "2.0.0",
+    "upper_inclusive": false
+  },
+  "platform": "macos-arm64-native",
+  "products": {
+    "critx-runners": {
+      "version": "0.2.0",
+      "sha256": "a370d2d89a03519918a2fe21f16022bc6fa69956ccb01049301a7e2e0a9e2baa"
+    },
+    "python3": {
+      "version": "3.13.9",
+      "sha256": "37f942b14e1e5a6c0d8fd96471ae445242c46a34c54356c3273e240f4912aae5"
+    },
+    "critx-workflow": {
+      "version": "0.2.0",
+      "sha256": "fedea637cddaec8b63f953734386b7298ef418a890724b20af4239cc3fb7661a"
+    }
+  },
+  "disabled": [],
+  "performed_by": {
+    "version probe": "host",
+    "stage plugin": "harness",
+    "session": "not_observed",
+    "PostToolUse": "harness",
+    "refusal display": "not_observed",
+    "list plugins": "host",
+    "validate plugin": "host",
+    "install plugin": "host",
+    "list enabled plugin": "host",
+    "check installed hook registration": "harness",
+    "stage fixture edit_file event": "harness",
+    "observe binding refusal from hook": "harness",
+    "affected_checks": "harness"
+  },
+  "os_release": "27.3.0",
+  "unit_sha256": "08024ffaec0b886b336013c9bc875e9ebe68a889adc4e22ed195dcc129b0a0e2",
+  "harness_sha256": "62ec8eb5711a5bcd3ee740e54ce023077237a3141e8ddf334bd66fe0b8240e4e",
+  "catalog_sha256": "acb7bc1700b0a332234b8e048d136fd125f254014a46b298805a1cd62ea08c6a",
+  "result": "observed_with_harness",
+  "operation": "affected_checks",
+  "target": "macos-arm64-native",
+  "actor": "harness",
+  "detail": "one changed key and one pending incremental request after duplicate editor notifications",
+  "cases": [
+    "agy-plan-binding"
+  ],
+  "observed_at": "2027-01-01T12:51:39.124025+00:00",
+  "catalog_checked": true
+}

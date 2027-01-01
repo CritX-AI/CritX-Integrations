@@ -1,0 +1,48 @@
+{
+  "unit": "plugins/vibe",
+  "version": "0.2.0",
+  "declaration_sha256": "62ff2b47de7d70c0b188885bca7a77ce7e8c9576f175c8f5b007eea95c986505",
+  "host": "vibe",
+  "host_version": "3.2.9",
+  "needed": {
+    "lower": "3.1.2",
+    "lower_inclusive": true,
+    "upper": "4.0.0",
+    "upper_inclusive": false
+  },
+  "platform": "macos-arm64-native",
+  "products": {
+    "critx-workflow": {
+      "version": "0.2.0",
+      "sha256": "fedea637cddaec8b63f953734386b7298ef418a890724b20af4239cc3fb7661a"
+    },
+    "critx-workflow-mcp": {
+      "version": "0.2.0",
+      "sha256": "1c813772da243dfa4cd4dd5e51097fb31f4d7a3246468c247bd820d2246e30d6"
+    }
+  },
+  "disabled": [],
+  "performed_by": {
+    "version probe": "host",
+    "stage plugin": "harness",
+    "discover plugin with Vibe resolver": "harness",
+    "list-tools": "harness",
+    "request unknown tool": "harness",
+    "list review_artifacts and refuse unknown tool": "plugin server",
+    "startup": "harness"
+  },
+  "os_release": "27.3.0",
+  "unit_sha256": "b9bc6588ac0253d704b017fc0e23276637abd9f42eb3913f5f9648eb5c9bf8ab",
+  "harness_sha256": "62ec8eb5711a5bcd3ee740e54ce023077237a3141e8ddf334bd66fe0b8240e4e",
+  "catalog_sha256": "acb7bc1700b0a332234b8e048d136fd125f254014a46b298805a1cd62ea08c6a",
+  "result": "observed_with_harness",
+  "operation": "startup",
+  "target": "macos-arm64-native",
+  "actor": "harness",
+  "detail": "calling client retrieved the current brief directly via Workflow MCP",
+  "cases": [
+    "vibe-review-tools"
+  ],
+  "observed_at": "2027-01-01T12:51:48.806759+00:00",
+  "catalog_checked": true
+}
