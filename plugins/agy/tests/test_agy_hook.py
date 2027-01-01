@@ -658,10 +658,18 @@ class TestAgyHook(unittest.TestCase):
             while time.monotonic() < deadline:
                 try:
                     os.kill(gc_pid, 0)
-                    time.sleep(0.05)
-                except ProcessLookupError:
+                    # Signal zero also finds zombies when container PID 1 delays reaping.
+                    if Path("/proc").is_dir():
+                        status = Path(f"/proc/{gc_pid}/status").read_bytes()
+                        if any(line.split()[:2] == [b"State:", b"Z"] for line in status.splitlines()):
+                            alive = False
+                            break
+                except (FileNotFoundError, ProcessLookupError):
                     alive = False
                     break
+                except PermissionError:
+                    pass
+                time.sleep(0.05)
             self.assertFalse(alive, f"grandchild {gc_pid} survived timeout killpg")
 
     def test_oversized_structured_refusal_and_text_bounded_to_4000_chars(self) -> None:

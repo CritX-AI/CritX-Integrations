@@ -50,8 +50,14 @@ def _process_alive(pid: int) -> bool:
 
     try:
         os.kill(pid, 0)
-    except ProcessLookupError:
+        # Signal zero also finds zombies when container PID 1 delays reaping.
+        if Path("/proc").is_dir():
+            status = Path(f"/proc/{pid}/status").read_bytes()
+            return not any(line.split()[:2] == [b"State:", b"Z"] for line in status.splitlines())
+    except (FileNotFoundError, ProcessLookupError):
         return False
+    except PermissionError:
+        return True
     return True
 
 
