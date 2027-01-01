@@ -160,7 +160,11 @@ jobs:
           "$bin/python" -m pip install -r qualification/requirements.txt
           "$bin/python" -c 'import os, sys; print(os.path.dirname(sys.executable))' >> "$GITHUB_PATH"
       - name: Install the pinned Rust toolchain
-        run: rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal
+        run: |
+          export CARGO_HOME="$RUNNER_TEMP/cargo"
+          export RUSTUP_HOME="$RUNNER_TEMP/rustup"
+          printf 'CARGO_HOME=%s\nRUSTUP_HOME=%s\n' "$CARGO_HOME" "$RUSTUP_HOME" >> "$GITHUB_ENV"
+          rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --no-self-update
       - name: Install pinned tools from crates.io
         id: tools
         run: |
